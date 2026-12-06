@@ -10,7 +10,7 @@ import { realAccount } from './taskEmails';
 import { supabase } from './supabaseClient';
 import { escapeCsvCell } from './security';
 import { addTaskDays, snapToTaskWorkingDay, taskDaysBetween, taskHoursOnDate, STANDARD_DAY_HOURS } from './taskSchedule';
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   Calendar,
   LayoutGrid,
@@ -68,7 +68,37 @@ import {
 // ============================================================================
 // CONSTANTS & CAIRO TIMEZONE UTILITIES (Friday & Saturday = Weekend Days Off)
 // ============================================================================
-const TODAY_CAIRO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const getTodayCairo = () =>
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+function useTodayCairo() {
+  const [today, setToday] = useState(getTodayCairo);
+
+  useEffect(() => {
+    const syncToday = () => {
+      const next = getTodayCairo();
+      setToday((prev) => (prev === next ? prev : next));
+    };
+    const handleVisibility = () => {
+      if (!document.hidden) syncToday();
+    };
+    const timer = window.setInterval(syncToday, 30_000);
+    window.addEventListener('focus', syncToday);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', syncToday);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  return today;
+}
 const DAILY_PERSON_MAX_WEIGHT = 10;
 
 const SEED_USERS = [
@@ -353,10 +383,10 @@ function diffDays(startStr, endStr) {
   return Math.max(0.5, forward ? count : -count);
 }
 
-function isTaskOverdue(task) {
+function isTaskOverdue(task, today = getTodayCairo()) {
   if (!task || task.status === 'done') return false;
   const plannedEnd = getPlannedEndDate(task);
-  if (plannedEnd && plannedEnd < TODAY_CAIRO) return true;
+  if (plannedEnd && plannedEnd < today) return true;
   if (
     task.status === 'in_progress' &&
     Number(task.actual_days) > 0 &&
@@ -863,7 +893,7 @@ function buildInitialDataset() {
           start_date = snapToWorkingDay(prevTaskInProduct.due_date, 1);
         } else {
           const offsetDays = ((globalTaskIdx * 2) % 38) - 18;
-          start_date = addDays(TODAY_CAIRO, offsetDays);
+          start_date = addDays(getTodayCairo(), offsetDays);
         }
         due_date = addDays(start_date, planned_days);
       }
@@ -874,7 +904,7 @@ function buildInitialDataset() {
         const delta = globalTaskIdx % 3 === 0 ? 2 : globalTaskIdx % 3 === 1 ? -1 : 0;
         actual_days = Math.max(0.5, Number((planned_days + delta).toFixed(1)));
       } else if (status === 'in_progress') {
-        const extraDays = due_date <= TODAY_CAIRO ? 1.5 : -0.5;
+        const extraDays = due_date <= getTodayCairo() ? 1.5 : -0.5;
         actual_days = Math.max(0.5, Number((planned_days + extraDays).toFixed(1)));
       } else if (status === 'blocked') {
         actual_days = Math.max(0.5, Number((planned_days * 0.5).toFixed(1)));
@@ -1112,6 +1142,12 @@ export default function App({ account, onSignOut }) {
   // Gantt Controls
   const [ganttZoom, setGanttZoom] = useState('week');
   const [zoomScale, setZoomScale] = useState(1);
+  const [ganttGroupBy, setGanttGroupBy] = useState<'assignee' | 'project'>(() =>
+    localStorage.getItem('gantt-group-by') === 'project' ? 'project' : 'assignee'
+  );
+  useEffect(() => {
+    localStorage.setItem('gantt-group-by', ganttGroupBy);
+  }, [ganttGroupBy]);
   const [collapsedGroups, setCollapsedGroups] = useState({});
   const defaultGroupsSet = useRef(false);
   useEffect(() => {
@@ -1238,7 +1274,16 @@ export default function App({ account, onSignOut }) {
     setMyTasksOnly(false);
   };
 
+  const assigneeGroupKeys = [...users.map((user) => `assignee-${user.id}`), 'assignee-unassigned'];
   const expandAllGanttGroups = () => setCollapsedGroups((previous) => {
+    if (ganttGroupBy === 'assignee') {
+      if (assigneeGroupKeys.some((key) => previous[key])) {
+        const next = { ...previous };
+        assigneeGroupKeys.forEach((key) => { delete next[key]; });
+        return next;
+      }
+      return previous;
+    }
     if (productLines.some((pl) => previous[`pl-${pl.id}`])) {
       const next = { ...previous };
       productLines.forEach((pl) => { delete next[`pl-${pl.id}`]; });
@@ -1251,13 +1296,21 @@ export default function App({ account, onSignOut }) {
     }
     return previous;
   });
-  const ganttExpandLabel = productLines.some((pl) => collapsedGroups[`pl-${pl.id}`])
+  const ganttExpandLabel = ganttGroupBy === 'assignee'
+    ? (assigneeGroupKeys.some((key) => collapsedGroups[key]) ? 'Show Tasks' : 'All Tasks Visible')
+    : productLines.some((pl) => collapsedGroups[`pl-${pl.id}`])
     ? 'Show Products'
     : projects.some((project) => collapsedGroups[`proj-${project.id}`])
     ? 'Show Tasks'
     : 'All Tasks Visible';
   const collapseAllGanttGroups = () => setCollapsedGroups((previous) => {
     const next = { ...previous };
+    if (ganttGroupBy === 'assignee') {
+      if (assigneeGroupKeys.some((key) => !previous[key])) {
+        assigneeGroupKeys.forEach((key) => { next[key] = true; });
+      }
+      return next;
+    }
     if (projects.some((project) => !previous[`proj-${project.id}`])) {
       projects.forEach((project) => { next[`proj-${project.id}`] = true; });
     } else if (productLines.some((pl) => !previous[`pl-${pl.id}`])) {
@@ -1265,7 +1318,9 @@ export default function App({ account, onSignOut }) {
     }
     return next;
   });
-  const ganttCollapseLabel = projects.some((project) => !collapsedGroups[`proj-${project.id}`])
+  const ganttCollapseLabel = ganttGroupBy === 'assignee'
+    ? (assigneeGroupKeys.some((key) => !collapsedGroups[key]) ? 'Collapse Assignees' : 'All Collapsed')
+    : projects.some((project) => !collapsedGroups[`proj-${project.id}`])
     ? 'Collapse Tasks'
     : productLines.some((pl) => !collapsedGroups[`pl-${pl.id}`])
     ? 'Collapse Products to Projects'
@@ -1899,7 +1954,7 @@ export default function App({ account, onSignOut }) {
     const p1Days = Math.max(0.5, Number(part1PlannedDays) || 1);
     const p2Days = Math.max(0.5, Number(part2PlannedDays) || 1);
 
-    const p1Start = originalTask.start_date ? snapToWorkingDay(originalTask.start_date, 1) : TODAY_CAIRO;
+    const p1Start = originalTask.start_date ? snapToWorkingDay(originalTask.start_date, 1) : getTodayCairo();
     const p1Due = addTaskDays(originalTask, p1Start, p1Days);
     const p2Start = snapToTaskWorkingDay(originalTask, addCalendarDays(p1Due, 1));
     const p2Due = addTaskDays(originalTask, p2Start, p2Days);
@@ -2087,7 +2142,7 @@ export default function App({ account, onSignOut }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `communication_tasks_export_${TODAY_CAIRO}.csv`;
+    a.download = `communication_tasks_export_${getTodayCairo()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     pushToast('success', 'CSV Exported', `Exported ${filteredTasks.length} filtered tasks to CSV.`);
@@ -2515,6 +2570,8 @@ export default function App({ account, onSignOut }) {
               setZoom={setGanttZoom}
               zoomScale={zoomScale}
               setZoomScale={setZoomScale}
+              ganttGroupBy={ganttGroupBy}
+              setGanttGroupBy={setGanttGroupBy}
               collapsedGroups={collapsedGroups}
               setCollapsedGroups={setCollapsedGroups}
               checkedTasks={checkedTasks}
@@ -2566,8 +2623,8 @@ export default function App({ account, onSignOut }) {
                     priority: 2,
                     criticality: 'medium',
                     weight: 10,
-                    start_date: snapToTaskWorkingDay({}, TODAY_CAIRO),
-                    due_date: addTaskDays({}, TODAY_CAIRO, 3),
+                    start_date: snapToTaskWorkingDay({}, getTodayCairo()),
+                    due_date: addTaskDays({}, getTodayCairo(), 3),
                     planned_days: 3,
                     actual_days: 0,
                     blocked_days: 0,
@@ -3039,7 +3096,7 @@ export default function App({ account, onSignOut }) {
                       doneTransitionModalState.nextStepType === 'send_review_copy' ||
                       doneTransitionModalState.nextStepType === 'create_related_task'
                     ) {
-                      const nextStart = snapToWorkingDay(orig.due_date ? addCalendarDays(orig.due_date, 1) : TODAY_CAIRO, 1);
+                      const nextStart = snapToWorkingDay(orig.due_date ? addCalendarDays(orig.due_date, 1) : getTodayCairo(), 1);
                       const nextDue = addTaskDays({}, nextStart, 2);
                       const followTask = {
                         ...orig,
@@ -3126,7 +3183,7 @@ export default function App({ account, onSignOut }) {
                 product_line_id: newPl.id,
                 name: prodName,
                 default_priority: 2,
-                default_due_date: addDays(TODAY_CAIRO, 10),
+                default_due_date: addDays(getTodayCairo(), 10),
                 archived: false,
                 created_at: new Date().toISOString(),
               };
@@ -3140,7 +3197,7 @@ export default function App({ account, onSignOut }) {
                 product_line_id: productLineId,
                 name: productName,
                 default_priority: Number(defaultPriority) || 2,
-                default_due_date: addDays(TODAY_CAIRO, 10),
+                default_due_date: addDays(getTodayCairo(), 10),
                 archived: false,
                 created_at: new Date().toISOString(),
               };
@@ -3349,6 +3406,8 @@ function GanttView({
   setZoom,
   zoomScale,
   setZoomScale,
+  ganttGroupBy,
+  setGanttGroupBy,
   collapsedGroups,
   setCollapsedGroups,
   onExpandAll,
@@ -3406,8 +3465,9 @@ function GanttView({
     e.stopPropagation();
     setGroupDrag({ kind, id: item.id, parentId: item.product_line_id, name: item.name, mouseX: e.clientX, mouseY: e.clientY, overId: null });
   };
+  const todayCairo = useTodayCairo();
   const [periodPreset, setPeriodPreset] = useState('month'); // 'week' | 'month' | 'quarter' | 'year' | 'custom'
-  const currentYear = Number(TODAY_CAIRO.slice(0, 4));
+  const currentYear = Number(todayCairo.slice(0, 4));
   const [selectedYear, setSelectedYear] = useState(currentYear);
   const yearOptions = useMemo(() => {
     const years = new Set(Array.from({ length: 11 }, (_, index) => currentYear - 5 + index));
@@ -3420,8 +3480,8 @@ function GanttView({
     years.add(selectedYear);
     return [...years].sort((a, b) => a - b);
   }, [allTasks, currentYear, selectedYear]);
-  const [customStart, setCustomStart] = useState(TODAY_CAIRO.slice(0, 7) + '-01');
-  const [customEnd, setCustomEnd] = useState(addCalendarDays(TODAY_CAIRO, 30));
+  const [customStart, setCustomStart] = useState(() => getTodayCairo().slice(0, 7) + '-01');
+  const [customEnd, setCustomEnd] = useState(() => addCalendarDays(getTodayCairo(), 30));
   const [showDependencyArrows, setShowDependencyArrows] = useState(true);
   const [linkingFromTaskId, setLinkingFromTaskId] = useState(null);
 
@@ -3487,7 +3547,7 @@ function GanttView({
 
   // Period Window Calculation (By Week, By Month, By Quarter, By Year, Custom)
   const { timelineStart, totalDays } = useMemo(() => {
-    const today = new Date(`${TODAY_CAIRO}T00:00:00Z`);
+    const today = new Date(`${todayCairo}T00:00:00Z`);
     const year = today.getUTCFullYear();
     const month = today.getUTCMonth();
     const iso = (date) => date.toISOString().slice(0, 10);
@@ -3508,11 +3568,11 @@ function GanttView({
       start = `${selectedYear}-01-01`;
       end = `${selectedYear}-12-31`;
     } else {
-      start = customStart || TODAY_CAIRO;
+      start = customStart || todayCairo;
       end = customEnd && customEnd > start ? customEnd : addCalendarDays(start, 30);
     }
     return { timelineStart: start, totalDays: Math.max(7, Math.min(366, diffCalendarDays(start, end) + 1)) };
-  }, [periodPreset, customStart, customEnd, selectedYear]);
+  }, [periodPreset, customStart, customEnd, selectedYear, todayCairo]);
 
   // Base cell width multiplied by zoomScale (Enlarged cells & Doubled Task Card Height!)
   const baseWidth = zoom === 'day' ? 50 : zoom === 'week' ? 34 : 18;
@@ -3637,8 +3697,8 @@ function GanttView({
   };
 
   useEffect(() => {
-    scrollToDate(periodPreset === 'custom' || (periodPreset === 'year' && selectedYear !== currentYear) ? timelineStart : TODAY_CAIRO);
-  }, [periodPreset, timelineStart]);
+    scrollToDate(periodPreset === 'custom' || (periodPreset === 'year' && selectedYear !== currentYear) ? timelineStart : todayCairo);
+  }, [periodPreset, timelineStart, todayCairo]);
 
   // Mouse move / up listener for dragging or resizing Gantt bars
   useEffect(() => {
@@ -3755,18 +3815,18 @@ function GanttView({
     </div>
   );
 
+  const compareTasks = useCallback((a, b) => {
+    const manual = (Number(a.position) || 0) - (Number(b.position) || 0);
+    if (taskSort === 'position') return manual;
+    if (taskSort === 'title') return a.title.localeCompare(b.title) || manual;
+    if (taskSort === 'status') return a.status.localeCompare(b.status) || manual;
+    const dateA = taskSort === 'completed_at' ? a.completed_at : taskSort === 'start_date' ? a.start_date : getPlannedEndDate(a);
+    const dateB = taskSort === 'completed_at' ? b.completed_at : taskSort === 'start_date' ? b.start_date : getPlannedEndDate(b);
+    return (!dateA) - (!dateB) || String(dateA || '').localeCompare(String(dateB || '')) || manual;
+  }, [taskSort]);
+
   // Keep undated tasks in the hierarchy so they can be scheduled from Gantt.
   const groupedHierarchy = useMemo(() => {
-    const compareTasks = (a, b) => {
-      const manual = (Number(a.position) || 0) - (Number(b.position) || 0);
-      if (taskSort === 'position') return manual;
-      if (taskSort === 'title') return a.title.localeCompare(b.title) || manual;
-      if (taskSort === 'status') return a.status.localeCompare(b.status) || manual;
-      const dateA = taskSort === 'completed_at' ? a.completed_at : taskSort === 'start_date' ? a.start_date : getPlannedEndDate(a);
-      const dateB = taskSort === 'completed_at' ? b.completed_at : taskSort === 'start_date' ? b.start_date : getPlannedEndDate(b);
-      return (!dateA) - (!dateB) || String(dateA || '').localeCompare(String(dateB || '')) || manual;
-    };
-
     const groups = [...productLines]
       .sort((a, b) => (Number(a.position) || 0) - (Number(b.position) || 0))
       .map((pl) => {
@@ -3787,11 +3847,70 @@ function GanttView({
       .filter((pl) => !pl.archived && (showEmptyGroups || pl.totalTasks > 0));
 
     return groups;
-  }, [productLines, projects, visibleGanttTasks, showEmptyGroups, taskSort]);
+  }, [productLines, projects, visibleGanttTasks, showEmptyGroups, compareTasks]);
+
+  const groupedByAssignee = useMemo(() => {
+    const userIds = new Set(users.map((u) => u.id));
+    const buckets = new Map();
+    users.forEach((u) => buckets.set(u.id, []));
+    const unassignedTasks = [];
+
+    for (const task of visibleGanttTasks) {
+      if (task.assignee_id && userIds.has(task.assignee_id)) {
+        buckets.get(task.assignee_id).push(task);
+      } else {
+        unassignedTasks.push(task);
+      }
+    }
+
+    const maxEndFor = (list) =>
+      list.reduce((maxEnd, task) => {
+        const end = getPlannedEndDate(task);
+        return end && end > maxEnd ? end : maxEnd;
+      }, '');
+
+    const groups = users
+      .map((user) => {
+        const assigneeTasks = [...(buckets.get(user.id) || [])].sort(compareTasks);
+        return {
+          id: user.id,
+          user,
+          name: user.name,
+          tasks: assigneeTasks,
+          endDate: maxEndFor(assigneeTasks),
+        };
+      })
+      .filter((group) => showEmptyGroups || group.tasks.length > 0);
+
+    if (unassignedTasks.length > 0) {
+      unassignedTasks.sort(compareTasks);
+      groups.push({
+        id: 'unassigned',
+        user: null,
+        name: 'Unassigned',
+        tasks: unassignedTasks,
+        endDate: maxEndFor(unassignedTasks),
+      });
+    }
+
+    return groups;
+  }, [users, visibleGanttTasks, showEmptyGroups, compareTasks]);
 
   // Flatten visible rows for SVG dependency wire coordinates
   const visibleTaskRows = useMemo(() => {
     const rows = [];
+    if (ganttGroupBy === 'assignee') {
+      groupedByAssignee.forEach((group) => {
+        const key = `assignee-${group.id}`;
+        rows.push({ type: 'assignee', id: key });
+        if (!collapsedGroups[key]) {
+          group.tasks.forEach((t) => {
+            rows.push({ type: 'task', id: t.id, task: t });
+          });
+        }
+      });
+      return rows;
+    }
     groupedHierarchy.forEach((pl) => {
       const plKey = `pl-${pl.id}`;
       rows.push({ type: 'pl', id: plKey });
@@ -3808,7 +3927,7 @@ function GanttView({
       }
     });
     return rows;
-  }, [groupedHierarchy, collapsedGroups]);
+  }, [ganttGroupBy, groupedByAssignee, groupedHierarchy, collapsedGroups]);
 
   const rowOffsets = [];
   let timelineRowsHeight = 0;
@@ -3868,7 +3987,339 @@ function GanttView({
     });
   };
 
-  const todayOffsetDays = diffCalendarDays(timelineStart, TODAY_CAIRO);
+  const renderTaskRow = (task) => {
+    const assignee = task.assignee_id ? userMap[task.assignee_id] : null;
+    const overdue = isTaskOverdue(task);
+    const scheduled = Boolean(task.start_date && task.due_date);
+    const { leftPx, widthPx, startIso, plannedEnd, endIso, blockedWidthPx } = scheduled
+      ? getBarCoordinates(task)
+      : { leftPx: 0, widthPx: 0 };
+    const pMeta = PRIORITY_META[task.priority] || PRIORITY_META[3];
+    const cMeta = CRITICALITY_META[task.criticality || 'medium'];
+    const isDraggingThis = dragState && dragState.taskId === task.id;
+    const depTasks = isDependenciesEnabled(task)
+      ? getPrerequisiteIds(task)
+          .map((id) => taskMap[id])
+          .filter(Boolean)
+      : [];
+    const dependentChildrenCount = dependentCounts[task.id] || 0;
+
+    const showDottedActual =
+      scheduled && task.status === 'done' &&
+      Number(task.actual_days) > 0 &&
+      Number(task.actual_days) !== Number(task.planned_days);
+    const actualEndIso = showDottedActual
+      ? addTaskDays(task, task.start_date, task.actual_days)
+      : null;
+    const actualSpanDays = actualEndIso
+      ? Math.max(1, diffCalendarDays(task.start_date, actualEndIso) + 1)
+      : 0;
+    const actualWidthPx = actualSpanDays * dayWidth;
+
+    const blockedDaysNum = Number(task.blocked_days) || 0;
+
+    return (
+      <div
+        key={task.id}
+        style={{ height: `${rowHeight}px` }}
+        className="flex items-center hover:bg-indigo-50/25 dark:hover:bg-indigo-950/15 group"
+      >
+        {/* Left Sticky Column (Doubled Height for 2-Line Title & 2-Line Details) */}
+        <div
+          style={{ width: `${leftColWidth}px`, height: `${rowHeight}px` }}
+          onClick={() => { if (task.start_date) { if (task.start_date < timelineStart || diffCalendarDays(timelineStart, task.start_date) >= totalDays) { setCustomStart(task.start_date); setCustomEnd(addCalendarDays(task.start_date, 30)); setPeriodPreset('custom'); } else scrollToDate(task.start_date); } }}
+          onContextMenu={(event) => { event.preventDefault(); onSelectTask(task.id); }}
+          title={itemNumber(task.id) + ' | Click to jump to the task bar; right-click to open'}
+          className="gantt-task-label sticky left-0 z-30 bg-white dark:bg-slate-900 group-hover:bg-stone-50 dark:group-hover:bg-slate-800/95 pl-10 pr-3 py-2 flex items-center justify-between border-r-2 border-stone-300 dark:border-slate-700 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)] cursor-pointer"
+        >
+          {onBulkStatusChange && canEditTask(task) && <input type="checkbox" aria-label={'Select ' + task.title} className="mr-2" checked={checkedTasks.includes(task.id)} onClick={e => e.stopPropagation()} onChange={e => { const checked = e.target.checked; setCheckedTasks(previous => checked ? [...previous, task.id] : previous.filter(id => id !== task.id)); }} />}
+          <div className="min-w-0 flex-1 pr-2">
+            <div className={`text-xs text-slate-800 dark:text-slate-100 font-bold leading-snug line-clamp-2 ${task.status === 'done' ? 'line-through decoration-1 decoration-black' : ''}`}>
+              {task.title} <small className="text-slate-500">{itemNumber(task.id)}</small>
+            </div>
+            {rowZoom >= 1 && <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-2">
+              {task.details || 'No additional engineering details.'}
+            </div>}
+            <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+              <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                {Number(task.planned_days) > 0 ? `Plan: ${task.planned_days}d` : 'Duration not set'}
+              </span>
+              {Number(task.actual_days) > 0 && (
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                  · Actual: {task.actual_days}d
+                </span>
+              )}
+              {blockedDaysNum > 0 && (
+                <span className="text-amber-600 dark:text-amber-400 font-bold">
+                  · ⏸ {blockedDaysNum}d blocked
+                </span>
+              )}
+              {depTasks.length > 0 && (
+                <span
+                  className="text-slate-500 truncate max-w-[120px]"
+                  title={`Waits for: ${depTasks.map((d) => d.title).join(', ')}`}
+                >
+                  · ⛓{' '}
+                  {depTasks.length === 1
+                    ? `${depTasks[0].title.slice(0, 14)}..`
+                    : `${depTasks.length} prereqs`}
+                </span>
+              )}
+              {dependentChildrenCount > 0 && (
+                <span className="text-amber-600 font-semibold">
+                  · →{dependentChildrenCount}
+                </span>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col items-end justify-center gap-1.5 shrink-0">
+            <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              {task.weight ?? 5}/10
+            </span>
+            {assignee ? (
+              <span
+                title={`${assignee.name} (Task Weight: ${task.weight ?? 5}/10)`}
+                className={`w-7 h-7 rounded-full ${assignee.color} text-white text-[10px] font-bold flex items-center justify-center`}
+              >
+                {assignee.initials}
+              </span>
+            ) : (
+              <span className="w-7 h-7 rounded-full bg-stone-200 dark:bg-slate-700 text-slate-500 text-[10px] flex items-center justify-center">
+                ?
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Right Timeline Track */}
+        <div
+          style={{ width: `${totalDays * dayWidth}px`, height: `${rowHeight}px` }}
+          onPointerDown={startGridPan}
+          className="relative overflow-hidden z-10 shrink-0 cursor-grab active:cursor-grabbing"
+        >
+          <div className="absolute inset-0 flex pointer-events-none">
+            {daysArray.map((d) => (
+              <div
+                key={d.iso}
+                style={{ width: `${dayWidth}px` }}
+                className={`shrink-0 border-r border-[#e8e8e7] dark:border-slate-800/[0.87] ${
+                  d.isWeekend ? 'bg-stone-300/[0.62] dark:bg-black/[0.80]' : ''
+                }`}
+              />
+            ))}
+          </div>
+
+          {!scheduled && (
+            <button
+              type="button"
+              onClick={() => onSelectTask(task.id)}
+              className="sticky left-3 top-1/2 z-20 -translate-y-1/2 rounded-lg border border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-700 dark:bg-indigo-950 dark:text-indigo-200"
+            >
+              Unscheduled · Open task to set dates
+            </button>
+          )}
+          {showDottedActual && (
+            <div
+              style={{
+                left: `${leftPx}px`,
+                width: `${actualWidthPx}px`,
+              }}
+              title={`Actual Time Taken: ${task.actual_days}d (Planned: ${task.planned_days}d)`}
+              className={`absolute inset-y-0 border-2 border-dashed pointer-events-none z-20 flex items-end justify-end px-2 pb-1 ${
+                Number(task.actual_days) > Number(task.planned_days)
+                  ? 'border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                  : 'border-emerald-600 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+              }`}
+            >
+              <span className="text-[9px] font-extrabold bg-white/90 dark:bg-slate-900/90 px-1 rounded">
+                Actual: {task.actual_days}d
+              </span>
+            </div>
+          )}
+
+          {/* Full-cell Gantt task bar */}
+          {scheduled && <div
+            style={{
+              left: `${leftPx}px`,
+              width: `${widthPx}px`,
+              ...getWeightBarStyle(task.status, task.weight ?? 5),
+            }}
+            onMouseDown={(e) => {
+              e.stopPropagation();
+              setDragState({
+                taskId: task.id,
+                mode: 'move',
+                startX: e.clientX,
+                origStart: task.start_date,
+                origDue: getPlannedEndDate(task),
+                origPlanned: task.planned_days || 1,
+                deltaDays: 0,
+              });
+            }}
+            onMouseUp={(e) => {
+              if (linkingFromTaskId && linkingFromTaskId !== task.id) {
+                if (!isDependenciesEnabled(task) || !isDependenciesEnabled(taskMap[linkingFromTaskId])) {
+                  setLinkingFromTaskId(null);
+                  pushToast('info', 'Dependencies disabled', 'Enable dependencies on both tasks before linking.');
+                  return;
+                }
+                e.stopPropagation();
+                const currentPrereqs = getPrerequisiteIds(task);
+                if (!currentPrereqs.includes(linkingFromTaskId)) {
+                  onUpdateTask(
+                    task.id,
+                    { depends_on_ids: [...currentPrereqs, linkingFromTaskId] },
+                    { allowUndo: true, actionLabel: 'Linked task dependency on Gantt' }
+                  );
+                }
+                setLinkingFromTaskId(null);
+                pushToast(
+                  'success',
+                  'Dependency Linked on Gantt',
+                  `"${task.title.slice(0, 26)}..." now waits for "${taskMap[linkingFromTaskId]?.title?.slice(0, 26)}...".`
+                );
+              }
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (draggedTask.current === task.id) { draggedTask.current = null; return; }
+              if (!dragState || dragState.deltaDays === 0) {
+                onSelectTask(task.id);
+              }
+            }}
+            title={`#${itemNumber(task.id)} ${task.title}\nDetails: ${task.details || ''}\nWeight: ${task.weight ?? 5}/10 | Planned: ${task.planned_days ?? 1}d | Actual: ${task.actual_days ?? 0}d${
+              blockedDaysNum > 0 ? ` | Blocked: ${blockedDaysNum}d` : ''
+            }\nStart: ${startIso} → Planned end: ${plannedEnd}${blockedWidthPx > 0 ? `\nBlocked through: ${endIso}` : ''}`}
+            className={`absolute inset-y-0 text-white flex flex-col justify-between px-3 py-1.5 cursor-grab active:cursor-grabbing overflow-hidden ${
+              isDraggingThis ? 'z-30 ring-2 ring-indigo-300 shadow-xl' : 'z-15 hover:brightness-105'
+            } ${overdue ? 'ring-2 ring-inset ring-rose-500' : ''} ${
+              linkingFromTaskId && linkingFromTaskId !== task.id
+                ? 'ring-2 ring-amber-400'
+                : ''
+            }`}
+          >
+            <div
+              onMouseDown={(e) => {
+                e.stopPropagation();
+                if (!canResize) return;
+                setDragState({
+                  taskId: task.id,
+                  mode: 'resize_left',
+                  startX: e.clientX,
+                  origStart: task.start_date,
+                  origDue: getPlannedEndDate(task),
+                  origPlanned: task.planned_days || 1,
+                  deltaDays: 0,
+                });
+              }}
+              className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 rounded-l-xl"
+            />
+
+            {blockedDaysNum > 0 && (
+              <div
+                style={{
+                  width: `${blockedWidthPx}px`,
+                  backgroundImage:
+                    'repeating-linear-gradient(45deg, rgba(245,158,11,0.92), rgba(245,158,11,0.92) 6px, rgba(180,83,9,0.92) 6px, rgba(180,83,9,0.92) 12px)',
+                }}
+                className="absolute right-0 top-0 bottom-0 flex items-center justify-center px-1.5 text-[9px] font-extrabold text-white border-l border-white/50 pointer-events-none"
+              >
+                <span>⏸ {blockedDaysNum}d</span>
+              </div>
+            )}
+
+            {/* Top Row of Gantt Task Card: Badges & Actions */}
+            <div className="flex items-center justify-between gap-1.5 min-w-0 relative z-10 overflow-hidden">
+              <div className="flex items-center gap-1 min-w-0 overflow-hidden flex-1">
+                {assignee && (
+                  <span className="w-4 h-4 rounded-full bg-white/25 text-white text-[9px] font-bold flex items-center justify-center shrink-0">
+                    {assignee.initials}
+                  </span>
+                )}
+                <span className="text-[9px] font-extrabold px-1 py-0.2 rounded bg-black/35 text-white shrink-0">
+                  {task.weight ?? 5}/10
+                </span>
+                {task.priority && (
+                  <span className="text-[9px] font-extrabold px-1 py-0.2 rounded bg-white/90 text-slate-900 shrink-0">
+                    {pMeta.label}
+                  </span>
+                )}
+                <span className="text-[8px] font-extrabold px-1 py-0.2 rounded bg-black/35 text-white shrink-0 uppercase">
+                  {cMeta?.label}
+                </span>
+                <span className="text-[10px] font-bold shrink-0">{itemNumber(task.id)}</span>
+                <span className="text-[11px] font-bold truncate">{task.title}</span>
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0 max-w-full overflow-hidden">
+                {widthPx >= 180 && <span className="text-[9px] font-bold bg-black/25 px-1.5 py-0.5 rounded shrink-0">
+                  Plan {task.planned_days ?? 1}d
+                </span>}
+                {overdue && (
+                  <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-rose-600 text-white shadow-xs">
+                    Overdue
+                  </span>
+                )}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRequestSplitTask(task);
+                  }}
+                  className="opacity-0 group-hover:opacity-100 px-1 py-0.5 bg-black/35 hover:bg-black/60 rounded text-[9px]"
+                  title="Split Task into 2 Linked Tasks"
+                >
+                  <Scissors className="w-2.5 h-2.5" />
+                </button>
+                <div
+                  onMouseDown={(e) => {
+                    e.stopPropagation();
+                    if (!isDependenciesEnabled(task)) {
+                      pushToast('info', 'Dependencies disabled', 'Enable dependencies for this task before linking.');
+                      return;
+                    }
+                    setLinkingFromTaskId(task.id);
+                    pushToast(
+                      'info',
+                      'Drag to Target Task Bar',
+                      `Release mouse over another task bar to make it depend on "${task.title.slice(0, 24)}...".`
+                    );
+                  }}
+                  title="Drag ● and release on another task bar to link dependency"
+                  className="w-3.5 h-3.5 rounded-full bg-indigo-600 border-2 border-white shadow cursor-crosshair flex items-center justify-center"
+                >
+                  <span className="w-1 h-1 rounded-full bg-white" />
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom 2-Line Details Area inside the Doubled-Height Gantt Bar */}
+            {rowZoom >= 0.9 && <div className="text-[10px] leading-tight text-white/95 line-clamp-2 relative z-10 pr-2 font-medium">
+              {task.details || task.title}
+            </div>}
+
+            <div
+              onMouseDown={(e) => {
+                e.stopPropagation();
+                if (!canResize) return;
+                setDragState({
+                  taskId: task.id,
+                  mode: 'resize_right',
+                  startX: e.clientX,
+                  origStart: task.start_date,
+                  origDue: getPlannedEndDate(task),
+                  origPlanned: task.planned_days || 1,
+                  deltaDays: 0,
+                });
+              }}
+              className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 rounded-r-xl"
+            />
+          </div>}
+        </div>
+      </div>
+    );
+  };
+
+  const todayOffsetDays = diffCalendarDays(timelineStart, todayCairo);
   const todayLeftPx = todayOffsetDays * dayWidth + dayWidth / 2;
 
   // Compute SVG Dependency Wires between visible tasks (Strictly Inside Timeline Area so NO overlap with left column!)
@@ -3975,7 +4426,7 @@ function GanttView({
               type="button"
               onClick={() => {
                 if (periodPreset === 'year' && selectedYear !== currentYear) setSelectedYear(currentYear);
-                else scrollToDate(TODAY_CAIRO);
+                else scrollToDate(todayCairo);
               }}
               className="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold border border-rose-200 dark:border-rose-800 hover:bg-rose-100"
             >
@@ -4134,7 +4585,7 @@ function GanttView({
           <button
             onClick={() => {
               if (periodPreset === 'year' && selectedYear !== currentYear) setSelectedYear(currentYear);
-              else scrollToDate(TODAY_CAIRO);
+              else scrollToDate(todayCairo);
             }}
             className="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold border border-rose-200 dark:border-rose-800 hover:bg-rose-100"
           >
@@ -4310,7 +4761,7 @@ function GanttView({
                 className="circuit-strip shrink-0 sticky left-0 z-50 bg-stone-100 dark:bg-slate-800 px-2.5 sm:px-3.5 py-2 font-bold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300 border-r-2 border-stone-300 dark:border-slate-700 flex items-center justify-between gap-1.5 sm:gap-2 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)]"
               >
                 <div className="min-w-0 flex flex-col justify-center">
-                  <span>Tasks</span>
+                  <span>{ganttGroupBy === 'assignee' ? 'Assignees' : 'Tasks'}</span>
                   {!compactTimeline && (
                     <span className="hidden md:block text-[10px] normal-case tracking-normal font-medium text-slate-500 dark:text-slate-400 truncate">
                       Dashed: actual duration · Striped: blocked time
@@ -4318,6 +4769,20 @@ function GanttView({
                   )}
                 </div>
                 <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    aria-pressed={ganttGroupBy === 'assignee'}
+                    onClick={() => setGanttGroupBy((prev) => (prev === 'assignee' ? 'project' : 'assignee'))}
+                    title={ganttGroupBy === 'assignee' ? 'Switch to Project / Product grouping' : 'Switch to Assignee grouping'}
+                    className={`inline-flex items-center gap-1 rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] normal-case tracking-normal font-semibold border transition-all ${
+                      ganttGroupBy === 'assignee'
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs hover:bg-indigo-700'
+                        : 'bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300'
+                    }`}
+                  >
+                    <Users className="w-3 h-3" />
+                    <span>{ganttGroupBy === 'assignee' ? 'By Assignee' : 'By Project'}</span>
+                  </button>
                   <button
                     type="button"
                     aria-pressed={hideDoneTasks}
@@ -4360,7 +4825,7 @@ function GanttView({
                 </div>
                 <div className="flex h-11">
                 {daysArray.map((d) => {
-                  const isToday = d.iso === TODAY_CAIRO;
+                  const isToday = d.iso === todayCairo;
                   return (
                     <div
                       key={d.iso}
@@ -4496,7 +4961,7 @@ function GanttView({
                 </div>
               )}
 
-              {groupedHierarchy.length === 0 ? (
+              {(ganttGroupBy === 'assignee' ? groupedByAssignee.length : groupedHierarchy.length) === 0 ? (
                 <div className="py-16 text-center space-y-2.5">
                   <Sparkles className="w-10 h-10 text-indigo-400 mx-auto mb-2" />
                   <p className="font-semibold text-base">
@@ -4515,6 +4980,50 @@ function GanttView({
                     </button>
                   )}
                 </div>
+              ) : ganttGroupBy === 'assignee' ? (
+                groupedByAssignee.map((group) => {
+                  const groupKey = `assignee-${group.id}`;
+                  const groupCollapsed = !!collapsedGroups[groupKey];
+
+                  return (
+                    <React.Fragment key={groupKey}>
+                      {/* Assignee Header Row */}
+                      <div
+                        style={{ height: `${groupRowHeight}px` }}
+                        onClick={() => toggleGroup(groupKey)}
+                        className="flex items-center bg-stone-100/90 dark:bg-slate-800/80 cursor-pointer hover:bg-stone-200/60 dark:hover:bg-slate-800 transition-all duration-150 relative"
+                      >
+                        <div
+                          style={{ width: `${leftColWidth}px`, height: `${groupRowHeight}px` }}
+                          className="gantt-group-label sticky left-0 z-30 bg-stone-100 dark:bg-slate-800 px-4 flex items-center justify-between border-r-2 border-stone-300 dark:border-slate-700 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)]"
+                        >
+                          <div className="flex min-w-0 items-center gap-2 font-bold text-sm text-indigo-950 dark:text-indigo-200">
+                            {groupCollapsed ? <ChevronRight className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
+                            {group.user ? (
+                              <span className={`w-6 h-6 rounded-full ${group.user.color} text-white text-[10px] font-bold flex items-center justify-center shrink-0`}>
+                                {group.user.initials}
+                              </span>
+                            ) : (
+                              <span className="w-6 h-6 rounded-full bg-stone-300 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold flex items-center justify-center shrink-0">
+                                ?
+                              </span>
+                            )}
+                            <span className="px-1.5 py-0.5 text-[10px] rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 uppercase shrink-0">
+                              Assignee
+                            </span>
+                            <span className="truncate">{group.name}</span>
+                          </div>
+                          {renderGroupEnd(group.endDate || null, group.tasks.length)}
+                        </div>
+                        <div className="relative h-full shrink-0" style={{ width: totalDays * dayWidth }}>
+                          {renderGroupSchedule(group.tasks)}
+                        </div>
+                      </div>
+
+                      {!groupCollapsed && group.tasks.map(renderTaskRow)}
+                    </React.Fragment>
+                  );
+                })
               ) : (
                 groupedHierarchy.map((pl) => {
                   const plKey = `pl-${pl.id}`;
@@ -4605,339 +5114,7 @@ function GanttView({
                               </div>
 
                               {/* Task Timeline Rows */}
-                              {!projCollapsed &&
-                                proj.tasks.map((task) => {
-                                  const assignee = task.assignee_id ? userMap[task.assignee_id] : null;
-                                  const overdue = isTaskOverdue(task);
-                                  const scheduled = Boolean(task.start_date && task.due_date);
-                                  const { leftPx, widthPx, startIso, plannedEnd, endIso, blockedWidthPx } = scheduled
-                                    ? getBarCoordinates(task)
-                                    : { leftPx: 0, widthPx: 0 };
-                                  const pMeta = PRIORITY_META[task.priority] || PRIORITY_META[3];
-                                  const cMeta = CRITICALITY_META[task.criticality || 'medium'];
-                                  const isDraggingThis = dragState && dragState.taskId === task.id;
-                                  const depTasks = isDependenciesEnabled(task)
-                                    ? getPrerequisiteIds(task)
-                                        .map((id) => taskMap[id])
-                                        .filter(Boolean)
-                                    : [];
-                                  const dependentChildrenCount = dependentCounts[task.id] || 0;
-
-                                  const showDottedActual =
-                                    scheduled && task.status === 'done' &&
-                                    Number(task.actual_days) > 0 &&
-                                    Number(task.actual_days) !== Number(task.planned_days);
-                                  const actualEndIso = showDottedActual
-                                    ? addTaskDays(task, task.start_date, task.actual_days)
-                                    : null;
-                                  const actualSpanDays = actualEndIso
-                                    ? Math.max(1, diffCalendarDays(task.start_date, actualEndIso) + 1)
-                                    : 0;
-                                  const actualWidthPx = actualSpanDays * dayWidth;
-
-                                  const blockedDaysNum = Number(task.blocked_days) || 0;
-
-
-                                  return (
-                                    <div
-                                      key={task.id}
-                                      style={{ height: `${rowHeight}px` }}
-                                      className="flex items-center hover:bg-indigo-50/25 dark:hover:bg-indigo-950/15 group"
-                                    >
-                                      {/* Left Sticky Column (Doubled Height for 2-Line Title & 2-Line Details) */}
-                                      <div
-                                        style={{ width: `${leftColWidth}px`, height: `${rowHeight}px` }}
-                                        onClick={() => { if (task.start_date) { if (task.start_date < timelineStart || diffCalendarDays(timelineStart, task.start_date) >= totalDays) { setCustomStart(task.start_date); setCustomEnd(addCalendarDays(task.start_date, 30)); setPeriodPreset('custom'); } else scrollToDate(task.start_date); } }}
-                                        onContextMenu={(event) => { event.preventDefault(); onSelectTask(task.id); }}
-                                        title={itemNumber(task.id) + ' | Click to jump to the task bar; right-click to open'}
-                                        className="gantt-task-label sticky left-0 z-30 bg-white dark:bg-slate-900 group-hover:bg-stone-50 dark:group-hover:bg-slate-800/95 pl-10 pr-3 py-2 flex items-center justify-between border-r-2 border-stone-300 dark:border-slate-700 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)] cursor-pointer"
-                                      >
-                                         {onBulkStatusChange && canEditTask(task) && <input type="checkbox" aria-label={'Select ' + task.title} className="mr-2" checked={checkedTasks.includes(task.id)} onClick={e=>e.stopPropagation()} onChange={e=>{const checked=e.target.checked;setCheckedTasks(previous=>checked ? [...previous, task.id] : previous.filter(id=>id!==task.id));}} />}
-                                        <div className="min-w-0 flex-1 pr-2">
-                                          <div className={`text-xs text-slate-800 dark:text-slate-100 font-bold leading-snug line-clamp-2 ${task.status === 'done' ? 'line-through decoration-1 decoration-black' : ''}`}>
-                                            {task.title} <small className="text-slate-500">{itemNumber(task.id)}</small>
-                                          </div>
-                                          {rowZoom >= 1 && <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-2">
-                                            {task.details || 'No additional engineering details.'}
-                                          </div>}
-                                          <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
-                                            <span className="font-semibold text-indigo-600 dark:text-indigo-400">
-                                              {Number(task.planned_days) > 0 ? `Plan: ${task.planned_days}d` : 'Duration not set'}
-                                            </span>
-                                            {Number(task.actual_days) > 0 && (
-                                              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                                                · Actual: {task.actual_days}d
-                                              </span>
-                                            )}
-                                            {blockedDaysNum > 0 && (
-                                              <span className="text-amber-600 dark:text-amber-400 font-bold">
-                                                · ⏸ {blockedDaysNum}d blocked
-                                              </span>
-                                            )}
-                                            {depTasks.length > 0 && (
-                                              <span
-                                                className="text-slate-500 truncate max-w-[120px]"
-                                                title={`Waits for: ${depTasks.map((d) => d.title).join(', ')}`}
-                                              >
-                                                · ⛓{' '}
-                                                {depTasks.length === 1
-                                                  ? `${depTasks[0].title.slice(0, 14)}..`
-                                                  : `${depTasks.length} prereqs`}
-                                              </span>
-                                            )}
-                                            {dependentChildrenCount > 0 && (
-                                              <span className="text-amber-600 font-semibold">
-                                                · →{dependentChildrenCount}
-                                              </span>
-                                            )}
-                                          </div>
-                                        </div>
-                                        <div className="flex flex-col items-end justify-center gap-1.5 shrink-0">
-                                          <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                                            {task.weight ?? 5}/10
-                                          </span>
-                                          {assignee ? (
-                                            <span
-                                              title={`${assignee.name} (Task Weight: ${task.weight ?? 5}/10)`}
-                                              className={`w-7 h-7 rounded-full ${assignee.color} text-white text-[10px] font-bold flex items-center justify-center`}
-                                            >
-                                              {assignee.initials}
-                                            </span>
-                                          ) : (
-                                            <span className="w-7 h-7 rounded-full bg-stone-200 dark:bg-slate-700 text-slate-500 text-[10px] flex items-center justify-center">
-                                              ?
-                                            </span>
-                                          )}
-                                        </div>
-                                      </div>
-
-                                      {/* Right Timeline Track */}
-                                      <div
-                                        style={{ width: `${totalDays * dayWidth}px`, height: `${rowHeight}px` }}
-                                        onPointerDown={startGridPan}
-                                        className="relative overflow-hidden z-10 shrink-0 cursor-grab active:cursor-grabbing"
-                                      >
-                                        <div className="absolute inset-0 flex pointer-events-none">
-                                          {daysArray.map((d) => (
-                                            <div
-                                              key={d.iso}
-                                              style={{ width: `${dayWidth}px` }}
-                                              className={`shrink-0 border-r border-[#e8e8e7] dark:border-slate-800/[0.87] ${
-                                                d.isWeekend ? 'bg-stone-300/[0.62] dark:bg-black/[0.80]' : ''
-                                              }`}
-                                            />
-                                          ))}
-                                        </div>
-
-                                        {!scheduled && (
-                                          <button
-                                            type="button"
-                                            onClick={() => onSelectTask(task.id)}
-                                            className="sticky left-3 top-1/2 z-20 -translate-y-1/2 rounded-lg border border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-700 dark:bg-indigo-950 dark:text-indigo-200"
-                                          >
-                                            Unscheduled · Open task to set dates
-                                          </button>
-                                        )}
-                                        {showDottedActual && (
-                                          <div
-                                            style={{
-                                              left: `${leftPx}px`,
-                                              width: `${actualWidthPx}px`,
-                                            }}
-                                            title={`Actual Time Taken: ${task.actual_days}d (Planned: ${task.planned_days}d)`}
-                                            className={`absolute inset-y-0 border-2 border-dashed pointer-events-none z-20 flex items-end justify-end px-2 pb-1 ${
-                                              Number(task.actual_days) > Number(task.planned_days)
-                                                ? 'border-rose-500 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                                                : 'border-emerald-600 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
-                                            }`}
-                                          >
-                                            <span className="text-[9px] font-extrabold bg-white/90 dark:bg-slate-900/90 px-1 rounded">
-                                              Actual: {task.actual_days}d
-                                            </span>
-                                          </div>
-                                        )}
-
-                                        {/* Full-cell Gantt task bar */}
-                                        {scheduled && <div
-                                          style={{
-                                            left: `${leftPx}px`,
-                                            width: `${widthPx}px`,
-                                            ...getWeightBarStyle(task.status, task.weight ?? 5),
-                                          }}
-                                          onMouseDown={(e) => {
-                                            e.stopPropagation();
-                                            setDragState({
-                                              taskId: task.id,
-                                              mode: 'move',
-                                              startX: e.clientX,
-                                              origStart: task.start_date,
-                                              origDue: getPlannedEndDate(task),
-                                              origPlanned: task.planned_days || 1,
-                                              deltaDays: 0,
-                                            });
-                                          }}
-                                          onMouseUp={(e) => {
-                                            if (linkingFromTaskId && linkingFromTaskId !== task.id) {
-                                              if (!isDependenciesEnabled(task) || !isDependenciesEnabled(taskMap[linkingFromTaskId])) {
-                                                setLinkingFromTaskId(null);
-                                                pushToast('info', 'Dependencies disabled', 'Enable dependencies on both tasks before linking.');
-                                                return;
-                                              }
-                                              e.stopPropagation();
-                                              const currentPrereqs = getPrerequisiteIds(task);
-                                              if (!currentPrereqs.includes(linkingFromTaskId)) {
-                                                onUpdateTask(
-                                                  task.id,
-                                                  { depends_on_ids: [...currentPrereqs, linkingFromTaskId] },
-                                                  { allowUndo: true, actionLabel: 'Linked task dependency on Gantt' }
-                                                );
-                                              }
-                                              setLinkingFromTaskId(null);
-                                              pushToast(
-                                                'success',
-                                                'Dependency Linked on Gantt',
-                                                `"${task.title.slice(0, 26)}..." now waits for "${taskMap[linkingFromTaskId]?.title?.slice(0, 26)}...".`
-                                              );
-                                            }
-                                          }}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            if (draggedTask.current === task.id) { draggedTask.current = null; return; }
-                                            if (!dragState || dragState.deltaDays === 0) {
-                                              onSelectTask(task.id);
-                                            }
-                                          }}
-                                          title={`#${itemNumber(task.id)} ${task.title}\nDetails: ${task.details || ''}\nWeight: ${task.weight ?? 5}/10 | Planned: ${task.planned_days ?? 1}d | Actual: ${task.actual_days ?? 0}d${
-                                            blockedDaysNum > 0 ? ` | Blocked: ${blockedDaysNum}d` : ''
-                                          }\nStart: ${startIso} → Planned end: ${plannedEnd}${blockedWidthPx > 0 ? `\nBlocked through: ${endIso}` : ''}`}
-                                          className={`absolute inset-y-0 text-white flex flex-col justify-between px-3 py-1.5 cursor-grab active:cursor-grabbing overflow-hidden ${
-                                            isDraggingThis ? 'z-30 ring-2 ring-indigo-300 shadow-xl' : 'z-15 hover:brightness-105'
-                                          } ${overdue ? 'ring-2 ring-inset ring-rose-500' : ''} ${
-                                            linkingFromTaskId && linkingFromTaskId !== task.id
-                                              ? 'ring-2 ring-amber-400'
-                                              : ''
-                                          }`}
-                                        >
-                                          <div
-                                            onMouseDown={(e) => {
-                                              e.stopPropagation();
-                                              if (!canResize) return;
-                                            setDragState({
-                                                taskId: task.id,
-                                                mode: 'resize_left',
-                                                startX: e.clientX,
-                                                origStart: task.start_date,
-                                                origDue: getPlannedEndDate(task),
-                                                origPlanned: task.planned_days || 1,
-                                                deltaDays: 0,
-                                              });
-                                            }}
-                                            className="absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 rounded-l-xl"
-                                          />
-
-                                          {blockedDaysNum > 0 && (
-                                            <div
-                                              style={{
-                                                width: `${blockedWidthPx}px`,
-                                                backgroundImage:
-                                                  'repeating-linear-gradient(45deg, rgba(245,158,11,0.92), rgba(245,158,11,0.92) 6px, rgba(180,83,9,0.92) 6px, rgba(180,83,9,0.92) 12px)',
-                                              }}
-                                              className="absolute right-0 top-0 bottom-0 flex items-center justify-center px-1.5 text-[9px] font-extrabold text-white border-l border-white/50 pointer-events-none"
-                                            >
-                                              <span>⏸ {blockedDaysNum}d</span>
-                                            </div>
-                                          )}
-
-                                          {/* Top Row of Gantt Task Card: Badges & Actions */}
-                                          <div className="flex items-center justify-between gap-1.5 min-w-0 relative z-10 overflow-hidden">
-                                            <div className="flex items-center gap-1 min-w-0 overflow-hidden flex-1">
-                                              {assignee && (
-                                                <span className="w-4 h-4 rounded-full bg-white/25 text-white text-[9px] font-bold flex items-center justify-center shrink-0">
-                                                  {assignee.initials}
-                                                </span>
-                                              )}
-                                              <span className="text-[9px] font-extrabold px-1 py-0.2 rounded bg-black/35 text-white shrink-0">
-                                                {task.weight ?? 5}/10
-                                              </span>
-                                              {task.priority && (
-                                                <span className="text-[9px] font-extrabold px-1 py-0.2 rounded bg-white/90 text-slate-900 shrink-0">
-                                                  {pMeta.label}
-                                                </span>
-                                              )}
-                                              <span className="text-[8px] font-extrabold px-1 py-0.2 rounded bg-black/35 text-white shrink-0 uppercase">
-                                                {cMeta?.label}
-                                              </span>
-                                              <span className="text-[10px] font-bold shrink-0">{itemNumber(task.id)}</span>
-                                              <span className="text-[11px] font-bold truncate">{task.title}</span>
-                                            </div>
-
-                                            <div className="flex items-center gap-1 shrink-0 max-w-full overflow-hidden">
-                                              {widthPx >= 180 && <span className="text-[9px] font-bold bg-black/25 px-1.5 py-0.5 rounded shrink-0">
-                                                Plan {task.planned_days ?? 1}d
-                                              </span>}
-                                              {overdue && (
-                                                <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-rose-600 text-white shadow-xs">
-                                                  Overdue
-                                                </span>
-                                              )}
-                                              <button
-                                                onClick={(e) => {
-                                                  e.stopPropagation();
-                                                  onRequestSplitTask(task);
-                                                }}
-                                                className="opacity-0 group-hover:opacity-100 px-1 py-0.5 bg-black/35 hover:bg-black/60 rounded text-[9px]"
-                                                title="Split Task into 2 Linked Tasks"
-                                              >
-                                                <Scissors className="w-2.5 h-2.5" />
-                                              </button>
-                                              <div
-                                                onMouseDown={(e) => {
-                                                  e.stopPropagation();
-                                                  if (!isDependenciesEnabled(task)) {
-                                                    pushToast('info', 'Dependencies disabled', 'Enable dependencies for this task before linking.');
-                                                    return;
-                                                  }
-                                                  setLinkingFromTaskId(task.id);
-                                                  pushToast(
-                                                    'info',
-                                                    'Drag to Target Task Bar',
-                                                    `Release mouse over another task bar to make it depend on "${task.title.slice(0, 24)}...".`
-                                                  );
-                                                }}
-                                                title="Drag ● and release on another task bar to link dependency"
-                                                className="w-3.5 h-3.5 rounded-full bg-indigo-600 border-2 border-white shadow cursor-crosshair flex items-center justify-center"
-                                              >
-                                                <span className="w-1 h-1 rounded-full bg-white" />
-                                              </div>
-                                            </div>
-                                          </div>
-
-                                          {/* Bottom 2-Line Details Area inside the Doubled-Height Gantt Bar */}
-                                          {rowZoom >= 0.9 && <div className="text-[10px] leading-tight text-white/95 line-clamp-2 relative z-10 pr-2 font-medium">
-                                            {task.details || task.title}
-                                          </div>}
-
-                                          <div
-                                            onMouseDown={(e) => {
-                                              e.stopPropagation();
-                                              if (!canResize) return;
-                                            setDragState({
-                                                taskId: task.id,
-                                                mode: 'resize_right',
-                                                startX: e.clientX,
-                                                origStart: task.start_date,
-                                                origDue: getPlannedEndDate(task),
-                                                origPlanned: task.planned_days || 1,
-                                                deltaDays: 0,
-                                              });
-                                            }}
-                                            className="absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize hover:bg-white/40 rounded-r-xl"
-                                          />
-                                        </div>}
-                                      </div>
-                                    </div>
-                                  );
-                                })}
+                              {!projCollapsed && proj.tasks.map(renderTaskRow)}
                             </React.Fragment>
                           );
                         })}
@@ -6041,6 +6218,7 @@ function KanbanView({
 // 4. TEAM / WORKLOAD PAGE (Shows Daily Capacity 10 Weight & Planned/Actual Days)
 // ============================================================================
 function TeamWorkloadView({ users, tasks, onSelectMember }) {
+  const todayCairo = useTodayCairo();
   const activeMembers = users.filter((u) => u.is_active);
 
   return (
@@ -6069,7 +6247,7 @@ function TeamWorkloadView({ users, tasks, onSelectMember }) {
           const blocked = memberTasks.filter((t) => t.status === 'blocked').length;
           const done = memberTasks.filter((t) => t.status === 'done').length;
           const openCount = backlog + inProgress + blocked;
-          const overdueCount = memberTasks.filter((t) => isTaskOverdue(t)).length;
+          const overdueCount = memberTasks.filter((t) => isTaskOverdue(t, todayCairo)).length;
 
           const totalPlannedDays = memberTasks.reduce((acc, t) => acc + (Number(t.planned_days) || 0), 0);
           const totalActualDays = memberTasks.reduce((acc, t) => acc + (Number(t.actual_days) || 0), 0);
@@ -6081,8 +6259,8 @@ function TeamWorkloadView({ users, tasks, onSelectMember }) {
                 t.status !== 'blocked' &&
                 t.start_date &&
                 t.due_date &&
-                t.start_date <= TODAY_CAIRO &&
-                (getEffectiveEndDate(t) || t.due_date) >= TODAY_CAIRO
+                t.start_date <= todayCairo &&
+                (getEffectiveEndDate(t) || t.due_date) >= todayCairo
             )
             .reduce((acc, t) => acc + (Number(t.weight) || 5), 0);
 
@@ -6545,7 +6723,7 @@ function NewTaskModal({ noteDraft, initialProjectId, initialProductId, productLi
   const [criticality, setCriticality] = useState('high');
   const [weight, setWeight] = useState(10);
   const [status, setStatus] = useState(defaultStatus || 'backlog');
-  const [startDate, setStartDate] = useState(TODAY_CAIRO);
+  const [startDate, setStartDate] = useState(() => getTodayCairo());
   const [plannedDays, setPlannedDays] = useState(3);
   const [extraHoursPerDay, setExtraHoursPerDay] = useState(0);
   const [fridayHours, setFridayHours] = useState(0);

@@ -1,5 +1,9 @@
 # Latest handoff
 
+## 6 December 2026 — Keep Gantt Today indicator synced with Cairo date
+
+Replaced the static module-level `TODAY_CAIRO` constant in `src/App.tsx` with `getTodayCairo()` and a `useTodayCairo()` hook that refreshes on a 30-second interval, window `focus`, and `visibilitychange` (updating React state only when the `Africa/Cairo` `YYYY-MM-DD` date changes). Updated `GanttView` (Today line/badge, day header highlight, `Jump to Today`, and period window calculation), `TeamWorkloadView`, `isTaskOverdue`, and task date initializers/exports so long-lived open tabs stay aligned with `GanttClock`. `npm run check:focused` and `npm run build` passed. (Note: `src/App.tsx` also contained pre-existing uncommitted `ganttGroupBy` / `renderTaskRow` changes from the working tree.)
+
 ## 25 November 2026 — Add browser tab favicon
 
 Added a custom hardware-themed SVG favicon at `public/favicon.svg` and linked it in `index.html` (`<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`) so browser tabs display an icon instead of the default globe. `npm run build` passed.
