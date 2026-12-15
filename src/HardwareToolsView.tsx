@@ -702,7 +702,7 @@ export default function HardwareToolsView({ accountId, canConvertNotes, onConver
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   selected
                     ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-sm'
-                    : 'bg-[#001f30]/75 hover:bg-[#003049] text-[#EAE2B7] border border-[#FCBF49]/30'
+                    : 'bg-[#14100E]/80 hover:bg-[#291C16] text-[#EAE2B7] border border-[#FCBF49]/30'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />

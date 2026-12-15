@@ -84,7 +84,7 @@ export default function TestMatrixOverlay() {
                 width="9"
                 height="9"
                 rx="2.5"
-                fill="#001b29"
+                fill="#14100E"
                 stroke="#F77F00"
                 strokeWidth="1.3"
                 opacity="0.78"

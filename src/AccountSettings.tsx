@@ -57,7 +57,7 @@ export default function AccountSettings({ account, onUpdated, onSignOut }) {
     await perform('sessions',async()=>{const result=await onSignOut(scope);if(result===false)throw Error('Sign out failed. Check your connection and try again.');return '';});
   }
   const input='w-full mt-2 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#F77F00] disabled:opacity-50';
-  const button='bg-[#003049] hover:bg-[#004466] text-white rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-40';
+  const button='bg-gradient-to-r from-[#D62828] to-[#F77F00] hover:brightness-110 text-white rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-40';
   const disabled=!enabled||!!busy;
   const feedback=section=>notice.section===section&&<p role={notice.error?'alert':'status'} className={'text-sm rounded-lg p-3 '+(notice.error?'bg-rose-50 text-rose-800':'bg-emerald-50 text-emerald-800')}>{notice.text}</p>;
   return <section className="space-y-5 mb-6" aria-labelledby="account-settings-title"><header className="circuit-banner rounded-2xl p-5"><p className="text-xs uppercase tracking-widest text-[#FCBF49] font-semibold flex items-center gap-1.5"><TestPulse/>Personal settings</p><h2 id="account-settings-title" className="text-2xl font-extrabold mt-2 bg-gradient-to-r from-white via-[#EAE2B7] to-[#FCBF49] bg-clip-text text-transparent">Your account</h2><p className="text-sm text-[#EAE2B7]/85 mt-2">Manage your profile, sign-in details, and sessions.</p></header>

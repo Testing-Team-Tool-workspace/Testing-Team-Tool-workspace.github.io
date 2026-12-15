@@ -76,13 +76,12 @@ export default function TestingSplashLoader({ label = 'Checking workspace access
       >
         <defs>
           <linearGradient id="testing-slow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#003049" stopOpacity="0.55" />
-            <stop offset="45%" stopColor="#D62828" stopOpacity="0.48" />
-            <stop offset="80%" stopColor="#F77F00" stopOpacity="0.62" />
+            <stop offset="0%" stopColor="#D62828" stopOpacity="0.52" />
+            <stop offset="50%" stopColor="#F77F00" stopOpacity="0.62" />
             <stop offset="100%" stopColor="#FCBF49" stopOpacity="0.55" />
           </linearGradient>
           <pattern id="testing-splash-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0, 48, 73, 0.08)" strokeWidth="1" />
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(214, 40, 40, 0.08)" strokeWidth="1" />
           </pattern>
         </defs>
 

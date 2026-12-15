@@ -2168,7 +2168,7 @@ export default function App({ account, onSignOut }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-[460px] max-w-[70%] bg-cover bg-left"
             style={{
-              backgroundImage: `linear-gradient(90deg, rgba(0,27,41,0.72) 0%, rgba(0,48,73,0.45) 45%, rgba(0,48,73,0.10) 100%), url(${headerTestingImage})`,
+              backgroundImage: `linear-gradient(90deg, rgba(20,16,14,0.74) 0%, rgba(30,22,18,0.46) 45%, rgba(45,22,16,0.10) 100%), url(${headerTestingImage})`,
               WebkitMaskImage: 'linear-gradient(to right, #000 0%, #000 35%, transparent 100%)',
               maskImage: 'linear-gradient(to right, #000 0%, #000 35%, transparent 100%)',
             }}
@@ -2177,7 +2177,7 @@ export default function App({ account, onSignOut }) {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-y-0 right-0 w-[260px] max-w-[35%] bg-cover bg-right opacity-45 dark:opacity-65 -scale-x-100"
                       style={{
-                        backgroundImage: `linear-gradient(90deg, rgba(0,27,41,0.55) 0%, rgba(0,48,73,0.20) 60%, transparent 100%), url(${headerTestingImage})`,
+                        backgroundImage: `linear-gradient(90deg, rgba(20,16,14,0.56) 0%, rgba(30,22,18,0.20) 60%, transparent 100%), url(${headerTestingImage})`,
                         WebkitMaskImage: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.4) 45%, transparent 100%)',
                         maskImage: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.4) 45%, transparent 100%)',
                       }}
@@ -2188,7 +2188,7 @@ export default function App({ account, onSignOut }) {
               <div className="flex items-center gap-2.5 min-h-9">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h1 className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#001f30]/75 backdrop-blur-sm ring-1 ring-[#FCBF49]/40 shadow-[0_0_12px_rgba(247,127,0,0.32)] px-2.5 py-1 font-extrabold text-sm sm:text-base tracking-tight">
+                    <h1 className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#14100E]/80 backdrop-blur-sm ring-1 ring-[#FCBF49]/40 shadow-[0_0_12px_rgba(247,127,0,0.32)] px-2.5 py-1 font-extrabold text-sm sm:text-base tracking-tight">
                       <TestPulse />
                       <span className="bg-gradient-to-r from-white via-[#EAE2B7] to-[#FCBF49] bg-clip-text text-transparent">
                         Testing Team Task Manager
@@ -2217,7 +2217,7 @@ export default function App({ account, onSignOut }) {
                       onClick={() => setActiveTab(item.id)}
                       className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 ${
                         active
-                          ? 'bg-gradient-to-r from-[#003049] via-[#D62828] to-[#F77F00] text-white shadow-xs'
+                          ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-xs'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -6373,7 +6373,7 @@ function SettingsView({
               onClick={() => setSubTab(t.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                 subTab === t.id
-                  ? 'bg-gradient-to-r from-[#003049] via-[#D62828] to-[#F77F00] text-white shadow-xs'
+                  ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-stone-100 dark:hover:bg-slate-800'
               }`}
             >

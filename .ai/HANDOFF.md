@@ -1,6 +1,10 @@
 # Latest handoff
 
-## 15 December 2026 — Apply #003049 / #D62828 / #F77F00 / #FCBF49 / #EAE2B7 palette (local, unpushed)
+## 15 December 2026 — Remove #003049 blue from Testing Team palette
+
+Removed `#003049` (Prussian Blue) and its dark-blue variants across the Testing Team workspace (`d:\_Projects\testing-team-tool`), keeping `#D62828` Crimson, `#F77F00` Tangerine Orange, `#FCBF49` Amber Gold, and `#EAE2B7` Warm Cream paired with warm obsidian/espresso (`#14100E` / `#1E1612`), and regenerated `src/assets/testing-banner-bg.jpg` and `src/assets/testing-auth-hero.jpg` without blue.
+
+## 15 December 2026 — Apply #003049 / #D62828 / #F77F00 / #FCBF49 / #EAE2B7 palette (committed `39c3b1e`, live on Pages)
 
 Applied the user-supplied 5-color palette (`#003049` Prussian Blue, `#D62828` Crimson, `#F77F00` Tangerine Orange, `#FCBF49` Amber Gold, `#EAE2B7` Warm Cream) across the Testing Team workspace (`d:\_Projects\testing-team-tool`):
 - Regenerated `src/assets/testing-banner-bg.jpg` and `src/assets/testing-auth-hero.jpg` in the exact palette.

@@ -155,29 +155,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid #F77F00; outline-offs
 body:has(.group-drag-floating-card) { cursor: grabbing !important; }
 body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
 
-/* ── Testing & QA Verification Theme (#003049 / #D62828 / #F77F00 / #FCBF49 / #EAE2B7) ── */
+/* ── Testing & QA Verification Theme (#D62828 / #F77F00 / #FCBF49 / #EAE2B7 on warm obsidian) ── */
 :root {
   --circuit-img: url('./assets/testing-banner-bg.jpg');
-  --tt-navy: #003049;
+  --tt-dark: #14100E;
   --tt-red: #D62828;
   --tt-orange: #F77F00;
   --tt-gold: #FCBF49;
   --tt-cream: #EAE2B7;
 }
 
-/* Base workspace shell ambient warm cream/amber/navy glow & corner watermarks */
+/* Base workspace shell ambient warm cream/amber/crimson glow & corner watermarks */
 .workspace-shell {
   position: relative;
   background-image:
-    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(252, 191, 73, 0.14), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(0, 48, 73, 0.11), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(234, 226, 183, 0.24), transparent 65%);
+    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(252, 191, 73, 0.16), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(247, 127, 0, 0.10), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(234, 226, 183, 0.28), transparent 65%);
 }
 .dark .workspace-shell {
   background-image:
-    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(0, 48, 73, 0.45), transparent 70%),
+    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(214, 40, 40, 0.16), transparent 70%),
     radial-gradient(ellipse 60% 50% at 100% 100%, rgba(247, 127, 0, 0.14), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(214, 40, 40, 0.10), transparent 65%);
+    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(252, 191, 73, 0.08), transparent 65%);
 }
 
 /* Ambient bottom-right & bottom-left testing matrix watermarks behind main content */
@@ -234,12 +234,12 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   overflow: hidden;
 }
 
-/* Hero / page banner: Prussian navy with amber/orange verification grid */
+/* Hero / page banner: warm dark obsidian with amber/orange/crimson verification grid */
 .circuit-banner {
-  background: linear-gradient(110deg, #001826 0%, #003049 58%, #004466 100%);
+  background: linear-gradient(110deg, #14100E 0%, #1E1612 58%, #2D1610 100%);
   color: #EAE2B7;
   border: 1px solid rgba(252, 191, 73, 0.34) !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 24, 38, 0.50), 0 0 22px rgba(247, 127, 0, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(20, 16, 14, 0.50), 0 0 22px rgba(247, 127, 0, 0.14);
 }
 .circuit-banner::before {
   content: '';
@@ -248,7 +248,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   width: min(620px, 85%);
   pointer-events: none;
   background-image:
-    linear-gradient(90deg, rgba(0, 24, 38, 0.40) 0%, rgba(0, 48, 73, 0.22) 50%, rgba(0, 48, 73, 0.05) 100%),
+    linear-gradient(90deg, rgba(20, 16, 14, 0.42) 0%, rgba(30, 22, 18, 0.22) 50%, rgba(45, 22, 16, 0.05) 100%),
     var(--circuit-img);
   background-size: cover;
   background-position: left center;
@@ -278,7 +278,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
 /* Card / panel accent: subtle testing matrix in corner fading smoothly into card body */
 .circuit-card {
   border-color: rgba(247, 127, 0, 0.24) !important;
-  box-shadow: 0 4px 18px -4px rgba(0, 48, 73, 0.07), 0 0 0 1px rgba(252, 191, 73, 0.08);
+  box-shadow: 0 4px 18px -4px rgba(30, 22, 18, 0.07), 0 0 0 1px rgba(252, 191, 73, 0.08);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .dark .circuit-card {
@@ -316,10 +316,10 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   z-index: 1;
 }
 
-/* Horizontal toolbar / filter strip with left-to-right grid fade and right-to-left Prussian navy gradient */
+/* Horizontal toolbar / filter strip with left-to-right grid fade and right-to-left warm dark gradient */
 .circuit-strip {
   border-color: rgba(247, 127, 0, 0.26) !important;
-  box-shadow: 0 2px 12px -2px rgba(0, 48, 73, 0.08);
+  box-shadow: 0 2px 12px -2px rgba(30, 22, 18, 0.08);
 }
 .dark .circuit-strip {
   border-color: rgba(252, 191, 73, 0.26) !important;
@@ -350,9 +350,9 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image:
     linear-gradient(
       to left,
-      rgba(0, 30, 49, 0.94) 0%,
-      rgba(0, 48, 73, 0.84) 40%,
-      rgba(214, 40, 40, 0.24) 72%,
+      rgba(20, 16, 14, 0.94) 0%,
+      rgba(38, 22, 16, 0.84) 40%,
+      rgba(214, 40, 40, 0.26) 72%,
       transparent 100%
     ),
     var(--circuit-img);
