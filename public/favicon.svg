@@ -1,27 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#020617" />
-      <stop offset="55%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#1e3a8a" />
+      <stop offset="0%" stop-color="#001b29" />
+      <stop offset="55%" stop-color="#003049" />
+      <stop offset="100%" stop-color="#004466" />
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#60a5fa" />
-      <stop offset="100%" stop-color="#3b82f6" />
-    </linearGradient>
-    <linearGradient id="checkGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#93c5fd" />
-      <stop offset="100%" stop-color="#3b82f6" />
+      <stop offset="0%" stop-color="#FCBF49" />
+      <stop offset="55%" stop-color="#F77F00" />
+      <stop offset="100%" stop-color="#D62828" />
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="url(#accent)" stroke-width="3" />
   <!-- Subtle QA test grid lines -->
-  <path d="M12 20 H52 M12 44 H52 M20 12 V52 M44 12 V52" stroke="#3b82f6" stroke-width="1" opacity="0.22" />
+  <path d="M12 20 H52 M12 44 H52 M20 12 V52 M44 12 V52" stroke="#FCBF49" stroke-width="1" opacity="0.20" />
   <!-- Verification shield outline -->
-  <path d="M32 13 L47 19 V31 C47 41 40.5 48.5 32 52 C23.5 48.5 17 41 17 31 V19 Z" fill="#0f172a" fill-opacity="0.72" stroke="url(#accent)" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M32 13 L47 19 V31 C47 41 40.5 48.5 32 52 C23.5 48.5 17 41 17 31 V19 Z" fill="#001b29" fill-opacity="0.78" stroke="url(#accent)" stroke-width="2.4" stroke-linejoin="round" />
   <!-- Passing check mark -->
-  <path d="M24.5 32.5 L29.8 37.8 L40.5 26.2" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M24.5 32.5 L29.8 37.8 L40.5 26.2" fill="none" stroke="#EAE2B7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
   <!-- Test pipeline indicator dots -->
-  <circle cx="15" cy="15" r="2.3" fill="#60a5fa" />
-  <circle cx="49" cy="49" r="2.3" fill="#3b82f6" />
+  <circle cx="15" cy="15" r="2.3" fill="#FCBF49" />
+  <circle cx="49" cy="49" r="2.3" fill="#D62828" />
 </svg>

@@ -6,7 +6,7 @@
 .workspace-shell { height: 100dvh; }
 .mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .workspace-main, .dashboard-view { overscroll-behavior-y: contain; }
-button:focus-visible, a:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 2px solid #F77F00; outline-offset: 3px; }
 /* A fieldset's browser default minimum width can push the dependency form outside the task drawer. */
 .task-detail-sheet details,
 .task-detail-sheet details fieldset,
@@ -155,24 +155,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid #3b82f6; outline-offs
 body:has(.group-drag-floating-card) { cursor: grabbing !important; }
 body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
 
-/* ── Testing & QA Verification Theme & Fading Gradient Accents ── */
+/* ── Testing & QA Verification Theme (#003049 / #D62828 / #F77F00 / #FCBF49 / #EAE2B7) ── */
 :root {
   --circuit-img: url('./assets/testing-banner-bg.jpg');
+  --tt-navy: #003049;
+  --tt-red: #D62828;
+  --tt-orange: #F77F00;
+  --tt-gold: #FCBF49;
+  --tt-cream: #EAE2B7;
 }
 
-/* Base workspace shell ambient blue/sky glow & corner watermarks */
+/* Base workspace shell ambient warm cream/amber/navy glow & corner watermarks */
 .workspace-shell {
   position: relative;
   background-image:
-    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(59, 130, 246, 0.11), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(37, 99, 235, 0.10), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(56, 189, 248, 0.08), transparent 65%);
+    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(252, 191, 73, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(0, 48, 73, 0.11), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(234, 226, 183, 0.24), transparent 65%);
 }
 .dark .workspace-shell {
   background-image:
-    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(59, 130, 246, 0.18), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(37, 99, 235, 0.16), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(96, 165, 250, 0.12), transparent 65%);
+    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(0, 48, 73, 0.45), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(247, 127, 0, 0.14), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(214, 40, 40, 0.10), transparent 65%);
 }
 
 /* Ambient bottom-right & bottom-left testing matrix watermarks behind main content */
@@ -195,7 +200,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   bottom: 0;
   width: min(640px, 78vw);
   height: min(260px, 38vh);
-  opacity: 0.18;
+  opacity: 0.17;
   transform: scale(-1, -1);
   -webkit-mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.55) 42%, transparent 82%);
   mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.55) 42%, transparent 82%);
@@ -205,7 +210,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   bottom: 0;
   width: min(520px, 65vw);
   height: min(210px, 32vh);
-  opacity: 0.14;
+  opacity: 0.13;
   transform: scaleY(-1);
   -webkit-mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.45) 38%, transparent 80%);
   mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.45) 38%, transparent 80%);
@@ -229,12 +234,12 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   overflow: hidden;
 }
 
-/* Hero / page banner: testing verification grid anchored top-left fading right */
+/* Hero / page banner: Prussian navy with amber/orange verification grid */
 .circuit-banner {
-  background: linear-gradient(110deg, #020617 0%, #0f172a 55%, #1e3a8a 100%);
-  color: #f8fafc;
-  border: 1px solid rgba(96, 165, 250, 0.30) !important;
-  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.45), 0 0 22px rgba(59, 130, 246, 0.14);
+  background: linear-gradient(110deg, #001826 0%, #003049 58%, #004466 100%);
+  color: #EAE2B7;
+  border: 1px solid rgba(252, 191, 73, 0.34) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 24, 38, 0.50), 0 0 22px rgba(247, 127, 0, 0.14);
 }
 .circuit-banner::before {
   content: '';
@@ -243,7 +248,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   width: min(620px, 85%);
   pointer-events: none;
   background-image:
-    linear-gradient(90deg, rgba(2, 6, 23, 0.36) 0%, rgba(15, 23, 42, 0.20) 50%, rgba(15, 23, 42, 0.04) 100%),
+    linear-gradient(90deg, rgba(0, 24, 38, 0.40) 0%, rgba(0, 48, 73, 0.22) 50%, rgba(0, 48, 73, 0.05) 100%),
     var(--circuit-img);
   background-size: cover;
   background-position: left center;
@@ -272,16 +277,16 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
 
 /* Card / panel accent: subtle testing matrix in corner fading smoothly into card body */
 .circuit-card {
-  border-color: rgba(59, 130, 246, 0.22) !important;
-  box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(59, 130, 246, 0.06);
+  border-color: rgba(247, 127, 0, 0.24) !important;
+  box-shadow: 0 4px 18px -4px rgba(0, 48, 73, 0.07), 0 0 0 1px rgba(252, 191, 73, 0.08);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .dark .circuit-card {
-  border-color: rgba(96, 165, 250, 0.22) !important;
-  box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.55), 0 0 14px rgba(59, 130, 246, 0.10);
+  border-color: rgba(252, 191, 73, 0.24) !important;
+  box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.55), 0 0 14px rgba(247, 127, 0, 0.10);
 }
 .circuit-card:hover {
-  border-color: rgba(59, 130, 246, 0.45) !important;
+  border-color: rgba(247, 127, 0, 0.52) !important;
 }
 .circuit-card::before {
   content: '';
@@ -311,14 +316,14 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   z-index: 1;
 }
 
-/* Horizontal toolbar / filter strip with left-to-right grid fade and right-to-left royal navy gradient */
+/* Horizontal toolbar / filter strip with left-to-right grid fade and right-to-left Prussian navy gradient */
 .circuit-strip {
-  border-color: rgba(59, 130, 246, 0.24) !important;
-  box-shadow: 0 2px 12px -2px rgba(59, 130, 246, 0.08);
+  border-color: rgba(247, 127, 0, 0.26) !important;
+  box-shadow: 0 2px 12px -2px rgba(0, 48, 73, 0.08);
 }
 .dark .circuit-strip {
-  border-color: rgba(96, 165, 250, 0.24) !important;
-  box-shadow: 0 2px 14px -2px rgba(59, 130, 246, 0.14);
+  border-color: rgba(252, 191, 73, 0.26) !important;
+  box-shadow: 0 2px 14px -2px rgba(247, 127, 0, 0.14);
 }
 .circuit-strip::before {
   content: '';
@@ -345,9 +350,9 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image:
     linear-gradient(
       to left,
-      rgba(15, 23, 42, 0.92) 0%,
-      rgba(30, 58, 138, 0.80) 38%,
-      rgba(37, 99, 235, 0.42) 70%,
+      rgba(0, 30, 49, 0.94) 0%,
+      rgba(0, 48, 73, 0.84) 40%,
+      rgba(214, 40, 40, 0.24) 72%,
       transparent 100%
     ),
     var(--circuit-img);
@@ -414,7 +419,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
 /* Task detail drawer & modal header accents */
 .circuit-drawer-header,
 .circuit-modal-header {
-  border-color: rgba(59, 130, 246, 0.25) !important;
+  border-color: rgba(247, 127, 0, 0.28) !important;
 }
 .circuit-drawer-header::before,
 .circuit-modal-header::before {
@@ -458,15 +463,15 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   display: block;
 }
 .test-pulse-shield {
-  fill: rgba(37, 99, 235, 0.24);
-  stroke: #60a5fa;
+  fill: rgba(247, 127, 0, 0.24);
+  stroke: #FCBF49;
   stroke-width: 1.5;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.7));
+  filter: drop-shadow(0 0 3px rgba(247, 127, 0, 0.75));
 }
 .test-pulse-check {
   fill: none;
-  stroke: #dbeafe;
+  stroke: #EAE2B7;
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -478,15 +483,15 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   position: absolute;
   inset: 1px;
   border-radius: 9999px;
-  border: 1px solid rgba(96, 165, 250, 0.55);
+  border: 1px solid rgba(252, 191, 73, 0.65);
   animation: test-ring-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 @keyframes test-check-pulse {
-  0%, 100% { stroke: #dbeafe; opacity: 0.85; }
-  50%      { stroke: #93c5fd; opacity: 1; }
+  0%, 100% { stroke: #EAE2B7; opacity: 0.85; }
+  50%      { stroke: #FCBF49; opacity: 1; }
 }
 @keyframes test-ring-ping {
-  0%   { transform: scale(0.82); opacity: 0.75; }
+  0%   { transform: scale(0.82); opacity: 0.8; }
   75%, 100% { transform: scale(1.32); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

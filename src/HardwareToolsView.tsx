@@ -674,12 +674,12 @@ export default function HardwareToolsView({ accountId, canConvertNotes, onConver
       {/* Section Header */}
       <div className="circuit-banner p-4 sm:p-5 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 text-sky-300 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="inline-flex items-center gap-2 text-[#FCBF49] text-xs font-bold uppercase tracking-wider mb-1">
             <TestPulse />
             <span>Testing &amp; Engineering Tools</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-sky-300" />
+            <Wrench className="w-5 h-5 text-[#FCBF49]" />
             <span>Tools</span>
           </h2>
         </div>
@@ -701,8 +701,8 @@ export default function HardwareToolsView({ accountId, canConvertNotes, onConver
                 onClick={() => setActiveTool(tool.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   selected
-                    ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-sm'
-                    : 'bg-slate-900/70 hover:bg-slate-800 text-sky-100 border border-sky-400/25'
+                    ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-sm'
+                    : 'bg-[#001f30]/75 hover:bg-[#003049] text-[#EAE2B7] border border-[#FCBF49]/30'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -999,7 +999,7 @@ export default function HardwareToolsView({ accountId, canConvertNotes, onConver
       <section className="circuit-card rounded-2xl border border-stone-200 dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-900">
         <div className="px-5 py-3.5 border-b border-stone-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-stone-50/80 dark:bg-slate-900/95">
           <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+            <Cpu className="w-4 h-4 text-[#F77F00] dark:text-[#FCBF49]" />
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Scientific Calculator
             </h3>

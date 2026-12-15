@@ -40,12 +40,12 @@ export default function TestMatrixOverlay() {
             </feMerge>
           </filter>
           <linearGradient id="testing-lane-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.42" />
-            <stop offset="55%" stopColor="#3b82f6" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.08" />
+            <stop offset="0%" stopColor="#FCBF49" stopOpacity="0.46" />
+            <stop offset="55%" stopColor="#F77F00" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#D62828" stopOpacity="0.14" />
           </linearGradient>
           <pattern id="testing-auth-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(96, 165, 250, 0.10)" strokeWidth="1" />
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(252, 191, 73, 0.10)" strokeWidth="1" />
           </pattern>
         </defs>
 
@@ -84,14 +84,14 @@ export default function TestMatrixOverlay() {
                 width="9"
                 height="9"
                 rx="2.5"
-                fill="#020617"
-                stroke="#60a5fa"
+                fill="#001b29"
+                stroke="#F77F00"
                 strokeWidth="1.3"
-                opacity="0.72"
+                opacity="0.78"
               />
               <circle
                 r="1.9"
-                fill="#93c5fd"
+                fill="#FCBF49"
                 className="testing-node-core"
                 style={{ animationDelay: `${(idx % 7) * -0.45}s` }}
               />

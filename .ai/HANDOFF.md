@@ -1,6 +1,13 @@
 # Latest handoff
 
-## 15 December 2026 — Testing Team Royal Blue & Sky theme (local, unpushed)
+## 15 December 2026 — Apply #003049 / #D62828 / #F77F00 / #FCBF49 / #EAE2B7 palette (local, unpushed)
+
+Applied the user-supplied 5-color palette (`#003049` Prussian Blue, `#D62828` Crimson, `#F77F00` Tangerine Orange, `#FCBF49` Amber Gold, `#EAE2B7` Warm Cream) across the Testing Team workspace (`d:\_Projects\testing-team-tool`):
+- Regenerated `src/assets/testing-banner-bg.jpg` and `src/assets/testing-auth-hero.jpg` in the exact palette.
+- Updated `public/favicon.svg`, `src/TestingSplashLoader.tsx`, `src/TestMatrixOverlay.tsx`, `src/auth.css`, `src/index.css`, `src/App.tsx`, `src/Dashboard.tsx`, `src/AccountSettings.tsx`, `src/AdminPage.tsx`, `src/HardwareToolsView.tsx`, and `src/ScientificCalculator.tsx`.
+- **Verification**: `npm.cmd run check:focused` and `npm.cmd run build` passed locally. Not committed, pushed, or deployed yet (live Pages currently serves `7ceddb1`). Next step: push to `main` and dispatch `.github/workflows/deploy-pages.yml` when requested.
+
+## 15 December 2026 — Testing Team Royal Blue & Sky theme (committed `7ceddb1`, live on Pages)
 
 Re-themed the Testing Team workspace (`d:\_Projects\testing-team-tool`) away from hardware/PCB imagery to a Testing & QA verification theme using Royal Blue & Sky (`#3b82f6` / `#60a5fa`) accents on deep slate:
 - **Backgrounds & Auth screen**: Replaced `src/assets/header-circuit.jpg`, `src/assets/vid.mp4`, and `src/CircuitElectricityOverlay.tsx` with `src/assets/testing-banner-bg.jpg`, `src/assets/testing-auth-hero.jpg`, and `src/TestMatrixOverlay.tsx` (`src/AuthGate.tsx`, `src/auth.css`, `src/index.css`). Updated auth copy to `Testing Workspace` / `TESTING TEAM`.

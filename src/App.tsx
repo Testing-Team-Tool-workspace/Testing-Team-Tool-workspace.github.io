@@ -2168,7 +2168,7 @@ export default function App({ account, onSignOut }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-[460px] max-w-[70%] bg-cover bg-left"
             style={{
-              backgroundImage: `linear-gradient(90deg, rgba(2,6,23,0.72) 0%, rgba(15,23,42,0.45) 45%, rgba(15,23,42,0.1) 100%), url(${headerTestingImage})`,
+              backgroundImage: `linear-gradient(90deg, rgba(0,27,41,0.72) 0%, rgba(0,48,73,0.45) 45%, rgba(0,48,73,0.10) 100%), url(${headerTestingImage})`,
               WebkitMaskImage: 'linear-gradient(to right, #000 0%, #000 35%, transparent 100%)',
               maskImage: 'linear-gradient(to right, #000 0%, #000 35%, transparent 100%)',
             }}
@@ -2177,7 +2177,7 @@ export default function App({ account, onSignOut }) {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-y-0 right-0 w-[260px] max-w-[35%] bg-cover bg-right opacity-45 dark:opacity-65 -scale-x-100"
                       style={{
-                        backgroundImage: `linear-gradient(90deg, rgba(2,6,23,0.55) 0%, rgba(15,23,42,0.2) 60%, transparent 100%), url(${headerTestingImage})`,
+                        backgroundImage: `linear-gradient(90deg, rgba(0,27,41,0.55) 0%, rgba(0,48,73,0.20) 60%, transparent 100%), url(${headerTestingImage})`,
                         WebkitMaskImage: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.4) 45%, transparent 100%)',
                         maskImage: 'linear-gradient(to right, #000 0%, rgba(0,0,0,0.4) 45%, transparent 100%)',
                       }}
@@ -2188,9 +2188,9 @@ export default function App({ account, onSignOut }) {
               <div className="flex items-center gap-2.5 min-h-9">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h1 className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-slate-950/60 backdrop-blur-sm ring-1 ring-sky-300/30 shadow-[0_0_12px_rgba(59,130,246,0.28)] px-2.5 py-1 font-extrabold text-sm sm:text-base tracking-tight">
+                    <h1 className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#001f30]/75 backdrop-blur-sm ring-1 ring-[#FCBF49]/40 shadow-[0_0_12px_rgba(247,127,0,0.32)] px-2.5 py-1 font-extrabold text-sm sm:text-base tracking-tight">
                       <TestPulse />
-                      <span className="bg-gradient-to-r from-white via-sky-100 to-blue-300 bg-clip-text text-transparent">
+                      <span className="bg-gradient-to-r from-white via-[#EAE2B7] to-[#FCBF49] bg-clip-text text-transparent">
                         Testing Team Task Manager
                       </span>
                     </h1>
@@ -2200,7 +2200,7 @@ export default function App({ account, onSignOut }) {
               </div>
 
               {/* Mobile menu toggle or compact nav */}
-              <nav aria-label="Workspace navigation" className="hidden min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-stone-100/90 p-1 ring-1 ring-blue-500/20 dark:bg-slate-800/90 md:flex">
+              <nav aria-label="Workspace navigation" className="hidden min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-stone-100/90 p-1 ring-1 ring-[#F77F00]/25 dark:bg-slate-800/90 md:flex">
                 {[
                   { id: 'dashboard', label: 'Dashboard', icon: Activity },
                   { id: 'gantt', label: 'Gantt', icon: Calendar },
@@ -2217,7 +2217,7 @@ export default function App({ account, onSignOut }) {
                       onClick={() => setActiveTab(item.id)}
                       className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 ${
                         active
-                          ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-xs'
+                          ? 'bg-gradient-to-r from-[#003049] via-[#D62828] to-[#F77F00] text-white shadow-xs'
                           : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -2232,7 +2232,7 @@ export default function App({ account, onSignOut }) {
               {workspace.ready && (
                 <div
                   aria-label="Task counts"
-                  className="flex max-w-full min-w-0 flex-wrap items-center gap-0.5 rounded-lg bg-stone-100/90 px-2 py-1 text-[11px] font-bold ring-1 ring-blue-500/20 dark:bg-slate-800/90"
+                  className="flex max-w-full min-w-0 flex-wrap items-center gap-0.5 rounded-lg bg-stone-100/90 px-2 py-1 text-[11px] font-bold ring-1 ring-[#F77F00]/25 dark:bg-slate-800/90"
                 >
                   {kpiStats.map((k, idx) => (
                     <React.Fragment key={k.id}>
@@ -3385,8 +3385,8 @@ function GanttClock() {
   return (
     <time dateTime={now.toISOString()} title="Current date and time in Cairo" aria-label={`Cairo date and time: ${date}, ${time}`}
       className="ml-auto inline-flex shrink-0 flex-col items-end justify-center whitespace-nowrap px-2 py-0.5 font-sans tabular-nums">
-      <span className="bg-gradient-to-r from-white via-sky-100 to-blue-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">{time}</span>
-      <span className="text-sm font-semibold tracking-wide text-sky-100 sm:text-base">{date}</span>
+      <span className="bg-gradient-to-r from-white via-[#EAE2B7] to-[#FCBF49] bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">{time}</span>
+      <span className="text-sm font-semibold tracking-wide text-[#EAE2B7] sm:text-base">{date}</span>
     </time>
   );
 }
@@ -4736,7 +4736,7 @@ function GanttView({
       <div
         ref={panelRef}
         style={panelHeight == null || compactTimeline ? undefined : { flex: `0 1 ${panelHeight}px` }}
-        className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-2xl border border-blue-500/25 dark:border-blue-400/25 shadow-sm overflow-hidden flex-1 min-h-0 flex flex-col"
+        className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-2xl border border-[#F77F00]/25 dark:border-[#FCBF49]/25 shadow-sm overflow-hidden flex-1 min-h-0 flex flex-col"
       >
         <div
           ref={ganttScrollRef}
@@ -5324,7 +5324,7 @@ function TaskSidePanel({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="task-detail-sheet w-full sm:w-[500px] bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-blue-500/25 dark:border-blue-400/25 flex flex-col justify-between overflow-y-auto cursor-default"
+        className="task-detail-sheet w-full sm:w-[500px] bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-[#F77F00]/25 dark:border-[#FCBF49]/25 flex flex-col justify-between overflow-y-auto cursor-default"
       >
         <div className="p-5 space-y-5">
           {/* 1. Header */}
@@ -6225,11 +6225,11 @@ function TeamWorkloadView({ users, tasks, onSelectMember }) {
     <div className="space-y-4">
       <div className="circuit-banner rounded-2xl p-5 flex items-center justify-between">
         <div>
-          <p className="uppercase tracking-widest text-xs text-sky-300 font-semibold flex items-center gap-1.5">
+          <p className="uppercase tracking-widest text-xs text-[#FCBF49] font-semibold flex items-center gap-1.5">
             <TestPulse />
             Testing capacity
           </p>
-          <h2 className="text-xl sm:text-2xl font-extrabold mt-1.5 bg-gradient-to-r from-white via-sky-100 to-blue-300 bg-clip-text text-transparent">
+          <h2 className="text-xl sm:text-2xl font-extrabold mt-1.5 bg-gradient-to-r from-white via-[#EAE2B7] to-[#FCBF49] bg-clip-text text-transparent">
             Team Workload & Daily Weight Capacity (Max 10 / Day)
           </h2>
           <p className="text-xs text-slate-300 mt-1">
@@ -6268,7 +6268,7 @@ function TeamWorkloadView({ users, tasks, onSelectMember }) {
             <div
               key={member.id}
               onClick={() => onSelectMember(member.id)}
-              className="circuit-card bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-2xl p-5 border border-stone-200 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-blue-400 transition-all cursor-pointer space-y-4"
+              className="circuit-card bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs rounded-2xl p-5 border border-stone-200 dark:border-slate-800 shadow-xs hover:shadow-md hover:border-[#F77F00] transition-all cursor-pointer space-y-4"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -6373,7 +6373,7 @@ function SettingsView({
               onClick={() => setSubTab(t.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                 subTab === t.id
-                  ? 'bg-gradient-to-r from-blue-600 to-sky-500 text-white shadow-xs'
+                  ? 'bg-gradient-to-r from-[#003049] via-[#D62828] to-[#F77F00] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-stone-100 dark:hover:bg-slate-800'
               }`}
             >
