@@ -707,7 +707,7 @@ function ComponentSchematicGlyph({ kind }: { kind: ComponentKind | 'black_box' }
   }
 
   return (
-    <svg viewBox="0 0 96 44" className="w-24 h-11 text-indigo-700 dark:text-indigo-400" aria-hidden="true">
+    <svg viewBox="0 0 96 44" className="w-24 h-11 text-[#D62828] dark:text-[#FCBF49]" aria-hidden="true">
       <line x1="6" y1="13" x2="38" y2="13" stroke={stroke} strokeWidth="2" />
       <line x1="6" y1="35" x2="38" y2="35" stroke={stroke} strokeWidth="2" />
       <path d="M 38 13 A 4 4 0 0 1 38 20 A 4 4 0 0 1 38 27 A 4 4 0 0 1 38 35" fill="none" stroke={stroke} strokeWidth="2" />
@@ -992,7 +992,7 @@ export default function SmithChartTool() {
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-stone-50/80 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/95">
         <div className="flex items-center gap-2.5">
-          <RadioTower className="h-5 w-5 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+          <RadioTower className="h-5 w-5 text-[#F77F00] dark:text-[#FCBF49]" aria-hidden="true" />
           <div>
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 leading-tight">
               Online Smith Chart &amp; Impedance Matching
@@ -1010,7 +1010,7 @@ export default function SmithChartTool() {
               onClick={() => setViewMode('native')}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 viewMode === 'native'
-                  ? 'bg-cyan-600 text-white shadow-2xs'
+                  ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-2xs'
                   : 'text-slate-600 hover:bg-stone-100 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -1022,7 +1022,7 @@ export default function SmithChartTool() {
               onClick={() => setViewMode('embed')}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 viewMode === 'embed'
-                  ? 'bg-indigo-600 text-white shadow-2xs'
+                  ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-2xs'
                   : 'text-slate-600 hover:bg-stone-100 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -1035,7 +1035,7 @@ export default function SmithChartTool() {
             href={SMITH_CHART_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-[#D62828] hover:bg-amber-100 dark:border-[#FCBF49]/40 dark:bg-[#1E1612] dark:text-[#FCBF49] dark:hover:bg-[#2D1610]"
           >
             <span>Open External</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1059,7 +1059,7 @@ export default function SmithChartTool() {
               href={SMITH_CHART_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-indigo-600 hover:underline dark:text-cyan-400"
+              className="font-semibold text-[#D62828] hover:underline dark:text-[#FCBF49]"
             >
               onlinesmithchart.com
             </a>
@@ -1083,7 +1083,7 @@ export default function SmithChartTool() {
                     step="any"
                     value={freqVal}
                     onChange={(e) => setFreqVal(Math.max(0.001, Number(e.target.value) || 0.001))}
-                    className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#F77F00] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                   <select
                     aria-label="Frequency unit"
@@ -1111,7 +1111,7 @@ export default function SmithChartTool() {
                     step="any"
                     value={z0}
                     onChange={(e) => setZ0(Math.max(1, Number(e.target.value) || 50))}
-                    className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#F77F00] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                   <span className="text-xs font-bold text-slate-500 dark:text-slate-400">&Omega;</span>
                 </div>
@@ -1139,7 +1139,7 @@ export default function SmithChartTool() {
                   step="any"
                   value={freqSpan}
                   onChange={(e) => setFreqSpan(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#F77F00] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
 
@@ -1166,7 +1166,7 @@ export default function SmithChartTool() {
                   step="0.05"
                   value={targetVswr}
                   onChange={(e) => setTargetVswr(Math.max(1.01, Number(e.target.value) || 2))}
-                  className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#F77F00] focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -1604,7 +1604,7 @@ export default function SmithChartTool() {
               <div className="rounded-xl border border-stone-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-slate-900 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                    <Plus className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+                    <Plus className="w-3.5 h-3.5 text-[#F77F00] dark:text-[#FCBF49]" />
                     <span>Add Component to Matching Network</span>
                   </span>
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1620,7 +1620,7 @@ export default function SmithChartTool() {
                         key={kind}
                         type="button"
                         onClick={() => addComponent(kind)}
-                        className="rounded-lg border border-stone-200 bg-stone-50/80 px-2 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-cyan-400 hover:bg-cyan-50/70 hover:text-cyan-900 transition-colors dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-cyan-600 dark:hover:bg-cyan-950/50"
+                        className="rounded-lg border border-stone-200 bg-stone-50/80 px-2 py-1.5 text-[11px] font-semibold text-slate-700 hover:border-[#F77F00] hover:bg-amber-50/70 hover:text-amber-900 transition-colors dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-[#FCBF49] dark:hover:bg-amber-950/40"
                       >
                         + {meta.shortLabel}
                       </button>
@@ -1631,7 +1631,7 @@ export default function SmithChartTool() {
                 {/* Auto L-Match Suggestions */}
                 {lMatchOptions.length > 0 && (
                   <div className="pt-2.5 border-t border-stone-100 dark:border-slate-800 space-y-1.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-cyan-400 flex items-center gap-1.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#D62828] dark:text-[#FCBF49] flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>One-Click Analytical L-Match to {safeZ0} &Omega;</span>
                     </div>
@@ -1641,9 +1641,9 @@ export default function SmithChartTool() {
                           key={opt.label}
                           type="button"
                           onClick={() => applyAutoMatch(opt)}
-                          className="text-left rounded-lg border border-indigo-200/80 bg-indigo-50/50 px-2.5 py-1.5 hover:bg-indigo-100/70 transition-colors dark:border-cyan-900/60 dark:bg-cyan-950/30 dark:hover:bg-cyan-900/40"
+                          className="text-left rounded-lg border border-amber-200/90 bg-amber-50/60 px-2.5 py-1.5 hover:bg-amber-100/80 transition-colors dark:border-[#FCBF49]/30 dark:bg-[#1E1612] dark:hover:bg-[#2D1610]"
                         >
-                          <div className="text-[10px] font-bold text-indigo-700 dark:text-cyan-300">{opt.label}</div>
+                          <div className="text-[10px] font-bold text-[#D62828] dark:text-[#FCBF49]">{opt.label}</div>
                           <div className="text-[11px] font-mono text-slate-700 dark:text-slate-200 truncate">
                             {opt.topology}
                           </div>

@@ -34,7 +34,7 @@ export function resolveWorkspaceAccount(user, profile, profileError = null) {
     // the verified account's explicit public role choice opens the sample app.
     role: profile?.role || signupRole(metadata.requested_role),
     is_active: true,
-    color: profile?.color || 'bg-indigo-600',
+    color: profile?.color || 'bg-[#D62828]',
     initials: profile?.initials || name.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase(),
     notification_prefs: profile?.notification_prefs || {},
   };

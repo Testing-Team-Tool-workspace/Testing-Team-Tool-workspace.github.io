@@ -108,7 +108,7 @@ const SEED_USERS = [
     email: 'mohamed@company.com',
     role: 'manager',
     is_active: true,
-    color: 'bg-indigo-600',
+    color: 'bg-[#D62828]',
     initials: 'MO',
     notification_prefs: {
       email_task_assigned: true,
@@ -259,7 +259,7 @@ const STATUS_META = {
     border: 'border-sky-300 dark:border-sky-800',
     rgb: [14, 165, 233],
     dot: 'bg-sky-500',
-    cardBg: 'bg-gradient-to-br from-sky-100/90 via-sky-50/75 to-indigo-50/70 dark:from-sky-950/80 dark:via-slate-900 dark:to-indigo-950/50 border-sky-300 dark:border-sky-800',
+    cardBg: 'bg-gradient-to-br from-sky-100/90 via-sky-50/75 to-amber-50/70 dark:from-sky-950/80 dark:via-slate-900 dark:to-amber-950/50 border-sky-300 dark:border-sky-800',
   },
   blocked: {
     label: 'Blocked',
@@ -1098,7 +1098,7 @@ export default function App({ account, onSignOut }) {
         setUsers(data.map(user => ({
           ...user,
           initials: (user.name || user.email || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase(),
-          color: 'bg-indigo-600',
+          color: 'bg-[#D62828]',
         })));
       }
     };
@@ -1441,7 +1441,7 @@ export default function App({ account, onSignOut }) {
     const overdue = filteredTasks.filter((t) => isTaskOverdue(t)).length;
 
     return [
-      { id: 'total', label: 'Total', count: total, pct: 100, text: 'text-indigo-600 dark:text-indigo-400' },
+      { id: 'total', label: 'Total', count: total, pct: 100, text: 'text-[#D62828] dark:text-[#FCBF49]' },
       { id: 'done', label: 'Done', count: done, pct: pct(done), text: 'text-emerald-600 dark:text-emerald-400' },
       { id: 'in_progress', label: 'In Progress', count: inProgress, pct: pct(inProgress), text: 'text-sky-600 dark:text-sky-400' },
       { id: 'blocked', label: 'Blocked', count: blocked, pct: pct(blocked), text: 'text-amber-600 dark:text-amber-400' },
@@ -2288,7 +2288,7 @@ export default function App({ account, onSignOut }) {
                   setNewTaskDefaultStatus('backlog');
                   setNewTaskModalOpen(true);
                 }}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium shadow-xs transition-colors shrink-0"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#D62828] to-[#F77F00] hover:brightness-110 text-white text-xs font-medium shadow-xs transition-all shrink-0"
                 title="New Task (N)"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -2296,9 +2296,9 @@ export default function App({ account, onSignOut }) {
               </button></>}
 
               <div className="hidden md:flex items-center gap-2 rounded-xl border border-stone-200 dark:border-slate-700 px-3 py-1.5 text-xs">
-                <Shield className="h-4 w-4 text-indigo-600" />
+                <Shield className="h-4 w-4 text-[#D62828]" />
                 <span>{currentUser.name} · {currentUser.role}</span>
-                <button type="button" onClick={onSignOut} className="font-semibold text-indigo-600 hover:underline">Sign out</button>
+                <button type="button" onClick={onSignOut} className="font-semibold text-[#D62828] hover:underline">Sign out</button>
               </div>
 
               {/* Notifications Bell */}
@@ -2331,7 +2331,7 @@ export default function App({ account, onSignOut }) {
                             )
                           )
                         }
-                        className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+                        className="text-xs text-[#D62828] dark:text-[#FCBF49] hover:underline font-medium"
                       >
                         Mark all read
                       </button>
@@ -2354,13 +2354,13 @@ export default function App({ account, onSignOut }) {
                             }}
                             className={`py-2.5 px-2 rounded-lg cursor-pointer transition-colors ${
                               !n.read_at
-                                ? 'bg-indigo-50/60 dark:bg-indigo-950/30'
+                                ? 'bg-amber-50/60 dark:bg-amber-950/30'
                                 : 'hover:bg-stone-50 dark:hover:bg-slate-800/50'
                             }`}
                           >
                             <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-100">
                               <span>{n.title}</span>
-                              {!n.read_at && <span className="w-2 h-2 rounded-full bg-indigo-600" />}
+                              {!n.read_at && <span className="w-2 h-2 rounded-full bg-[#D62828]" />}
                             </div>
                             <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{n.body}</p>
                           </div>
@@ -2384,7 +2384,7 @@ export default function App({ account, onSignOut }) {
         {/* ==================================================================== */}
         {/* SHARED KPI STRIP & FILTER TOOLBAR */}
         {/* ==================================================================== */}
-        {shared && workspace.status && <div role="status" className="shrink-0 px-3 py-1 text-xs bg-indigo-50 text-indigo-900">
+        {shared && workspace.status && <div role="status" className="shrink-0 px-3 py-1 text-xs bg-amber-50 text-amber-900">
           {workspace.status}
           {workspace.failed && <><button className="ml-3 underline" onClick={workspace.retrySave}>Retry save</button><button className="ml-3 underline" onClick={workspace.reload}>Reload shared copy</button></>}
         </div>}
@@ -2403,7 +2403,7 @@ export default function App({ account, onSignOut }) {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search tasks, products, projects or IDs (/)"
-                    className="w-full pl-8 pr-3 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full pl-8 pr-3 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#F77F00]"
                   />
                 </div>
 
@@ -2519,7 +2519,7 @@ export default function App({ account, onSignOut }) {
                   onClick={() => setMyTasksOnly((prev) => !prev)}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                     myTasksOnly
-                      ? 'bg-indigo-600 text-white border-indigo-600'
+                      ? 'bg-[#D62828] text-white border-[#D62828]'
                       : 'bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-transparent'
                   }`}
                   title="Shortcut: M"
@@ -2546,7 +2546,7 @@ export default function App({ account, onSignOut }) {
         {/* ==================================================================== */}
         <main className="workspace-main flex-1 min-h-0 px-3 lg:px-6 py-2 overflow-hidden flex flex-col">
           {!workspace.ready ? <p role="status" className="p-5">Loading the shared workspace…</p> : <>
-          {shared && !projects.length && activeTab === 'dashboard' && <p className="mb-2 rounded-lg bg-indigo-50 px-4 py-3 text-sm text-indigo-900">
+          {shared && !projects.length && activeTab === 'dashboard' && <p className="mb-2 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
             {account.role === 'manager' ? 'Create a project and a product to start saving shared tasks.' : 'Your shared workspace is empty. Tasks will appear here once a manager adds them.'}
           </p>}
           {activeTab === 'dashboard' && <Dashboard tasks={tasks} projects={projects} users={users} currentUser={currentUser} onSelectTask={setSelectedTaskId} onOpenGantt={()=>setActiveTab('gantt')} itemNumber={itemNumber}/>}
@@ -2695,7 +2695,7 @@ export default function App({ account, onSignOut }) {
           </>}
         </main>
         <nav aria-label="Mobile workspace navigation" className="mobile-bottom-nav md:hidden grid grid-cols-6 shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-          {[{id:'dashboard',label:'Overview',icon:Activity},{id:'gantt',label:'Gantt',icon:Calendar},{id:'kanban',label:'Board',icon:LayoutGrid},{id:'team',label:'Team',icon:Users},{id:'tools',label:'Tools',icon:Wrench},{id:'settings',label:'Settings',icon:Settings}].map(({id,label,icon:Icon})=><button key={id} aria-current={activeTab===id?'page':undefined} onClick={()=>setActiveTab(id)} className={'flex flex-col gap-1 items-center justify-center py-2 text-[11px] font-semibold '+(activeTab===id?'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/50':'text-slate-500')}><Icon size={20}/>{label}</button>)}
+          {[{id:'dashboard',label:'Overview',icon:Activity},{id:'gantt',label:'Gantt',icon:Calendar},{id:'kanban',label:'Board',icon:LayoutGrid},{id:'team',label:'Team',icon:Users},{id:'tools',label:'Tools',icon:Wrench},{id:'settings',label:'Settings',icon:Settings}].map(({id,label,icon:Icon})=><button key={id} aria-current={activeTab===id?'page':undefined} onClick={()=>setActiveTab(id)} className={'flex flex-col gap-1 items-center justify-center py-2 text-[11px] font-semibold '+(activeTab===id?'text-[#D62828] bg-amber-50 dark:bg-amber-950/50':'text-slate-500')}><Icon size={20}/>{label}</button>)}
         </nav>
 
         {/* ==================================================================== */}
@@ -2703,7 +2703,7 @@ export default function App({ account, onSignOut }) {
           onClick={() => setGroupMenu(null)} onContextMenu={event => { event.preventDefault(); setGroupMenu(null); }}>
           <div className="fixed w-44 rounded-lg border bg-white p-1 shadow-lg dark:bg-slate-900"
             style={{ left: groupMenu.x, top: groupMenu.y }}>
-            <button autoFocus type="button" className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-indigo-50 dark:hover:bg-slate-800" onClick={() => {
+            <button autoFocus type="button" className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-amber-50 dark:hover:bg-slate-800" onClick={() => {
               if (groupMenu.kind === 'product') {
                 setCreationTarget({ productId: groupMenu.item.id, projectId: groupMenu.item.product_line_id });
                 setNewTaskDefaultStatus('backlog');
@@ -2713,7 +2713,7 @@ export default function App({ account, onSignOut }) {
                 setCreateHierarchyModalOpen(true);
               }
             }}>{groupMenu.kind === 'product' ? 'Add task' : 'Add product'}</button>
-            <button type="button" className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-indigo-50 dark:hover:bg-slate-800" onClick={() => {
+            <button type="button" className="block w-full rounded px-3 py-2 text-left text-sm hover:bg-amber-50 dark:hover:bg-slate-800" onClick={() => {
               const item = groupMenu.item;
               const draft = { id: item.id, name: item.name, description: item.description || '' };
               if (groupMenu.kind === 'product') setEditingProduct({ ...draft, assignee_ids: item.assignee_ids || [] });
@@ -2737,7 +2737,7 @@ export default function App({ account, onSignOut }) {
               setProductLines(previous => previous.map(project => project.id === editingProject.id ? { ...project, archived: true } : project));
               setEditingProject(null);
             }}>Remove project</button>
-            <div className="flex justify-end gap-2"><button type="button" onClick={() => setEditingProject(null)} className="rounded-lg border px-3 py-2">Cancel</button><button type="submit" className="rounded-lg bg-indigo-600 px-3 py-2 text-white">Save project</button></div>
+            <div className="flex justify-end gap-2"><button type="button" onClick={() => setEditingProject(null)} className="rounded-lg border px-3 py-2">Cancel</button><button type="submit" className="rounded-lg bg-[#D62828] px-3 py-2 text-white">Save project</button></div>
           </form>
         </div>}
         {editingProduct && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-label="Edit product">
@@ -2768,7 +2768,7 @@ export default function App({ account, onSignOut }) {
               setProjects(previous => previous.map(product => product.id === editingProduct.id ? { ...product, archived: true } : product));
               setEditingProduct(null);
             }}>Remove product</button>
-            <div className="flex justify-end gap-2"><button type="button" onClick={() => setEditingProduct(null)} className="rounded-lg border px-3 py-2">Cancel</button><button type="submit" className="rounded-lg bg-indigo-600 px-3 py-2 text-white">Save product</button></div>
+            <div className="flex justify-end gap-2"><button type="button" onClick={() => setEditingProduct(null)} className="rounded-lg border px-3 py-2">Cancel</button><button type="submit" className="rounded-lg bg-[#D62828] px-3 py-2 text-white">Save product</button></div>
           </form>
         </div>}
         {/* TASK SIDE PANEL (Fully Responsive Mobile Sheet Modal) */}
@@ -3027,8 +3027,8 @@ export default function App({ account, onSignOut }) {
                 )}
 
               {doneTransitionModalState.nextStepType === 'link_existing_task' && (
-                <div className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-2">
-                  <label className="text-xs font-semibold text-indigo-900 dark:text-indigo-300 block">
+                <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2">
+                  <label className="text-xs font-semibold text-amber-900 dark:text-[#FCBF49] block">
                     Select Existing Task to Link as Dependent (Starts after this task)
                   </label>
                   <select
@@ -3036,7 +3036,7 @@ export default function App({ account, onSignOut }) {
                     onChange={(e) =>
                       setDoneTransitionModalState((prev) => ({ ...prev, linkedTaskId: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-orange-300 dark:border-amber-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm"
                   >
                     <option value="">— Choose a task to link —</option>
                     {tasks
@@ -3320,7 +3320,7 @@ export default function App({ account, onSignOut }) {
             <span className="text-sm font-medium">{undoHistory[undoHistory.length - 1].label}</span>
             <button
               onClick={handleUndo}
-              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-xs font-bold"
+              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-orange-500 hover:bg-[#D62828] text-xs font-bold"
             >
               <Undo2 className="w-3.5 h-3.5" />
               <span>Undo ({undoHistory.length})</span>
@@ -3980,7 +3980,7 @@ function GanttView({
       return (
         <span key={day.iso} title={label} className="absolute inset-y-0"
           style={{ left: index * dayWidth, width: dayWidth }}>
-          <span className="pointer-events-none absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 border-r border-white/40 bg-indigo-500 dark:bg-indigo-400"
+          <span className="pointer-events-none absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 border-r border-white/40 bg-orange-500 dark:bg-[#FCBF49]"
             style={{ opacity: Math.min(0.85, 0.45 + scheduled.length * 0.1) }} />
         </span>
       );
@@ -4022,7 +4022,7 @@ function GanttView({
       <div
         key={task.id}
         style={{ height: `${rowHeight}px` }}
-        className="flex items-center hover:bg-indigo-50/25 dark:hover:bg-indigo-950/15 group"
+        className="flex items-center hover:bg-amber-50/25 dark:hover:bg-amber-950/15 group"
       >
         {/* Left Sticky Column (Doubled Height for 2-Line Title & 2-Line Details) */}
         <div
@@ -4041,7 +4041,7 @@ function GanttView({
               {task.details || 'No additional engineering details.'}
             </div>}
             <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
-              <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+              <span className="font-semibold text-[#D62828] dark:text-[#FCBF49]">
                 {Number(task.planned_days) > 0 ? `Plan: ${task.planned_days}d` : 'Duration not set'}
               </span>
               {Number(task.actual_days) > 0 && (
@@ -4113,7 +4113,7 @@ function GanttView({
             <button
               type="button"
               onClick={() => onSelectTask(task.id)}
-              className="sticky left-3 top-1/2 z-20 -translate-y-1/2 rounded-lg border border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 dark:border-indigo-700 dark:bg-indigo-950 dark:text-indigo-200"
+              className="sticky left-3 top-1/2 z-20 -translate-y-1/2 rounded-lg border border-dashed border-orange-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-[#b51f1f] hover:bg-amber-100 dark:border-amber-700 dark:bg-amber-950 dark:text-[#EAE2B7]"
             >
               Unscheduled · Open task to set dates
             </button>
@@ -4191,7 +4191,7 @@ function GanttView({
               blockedDaysNum > 0 ? ` | Blocked: ${blockedDaysNum}d` : ''
             }\nStart: ${startIso} → Planned end: ${plannedEnd}${blockedWidthPx > 0 ? `\nBlocked through: ${endIso}` : ''}`}
             className={`absolute inset-y-0 text-white flex flex-col justify-between px-3 py-1.5 cursor-grab active:cursor-grabbing overflow-hidden ${
-              isDraggingThis ? 'z-30 ring-2 ring-indigo-300 shadow-xl' : 'z-15 hover:brightness-105'
+              isDraggingThis ? 'z-30 ring-2 ring-orange-300 shadow-xl' : 'z-15 hover:brightness-105'
             } ${overdue ? 'ring-2 ring-inset ring-rose-500' : ''} ${
               linkingFromTaskId && linkingFromTaskId !== task.id
                 ? 'ring-2 ring-amber-400'
@@ -4285,7 +4285,7 @@ function GanttView({
                     );
                   }}
                   title="Drag ● and release on another task bar to link dependency"
-                  className="w-3.5 h-3.5 rounded-full bg-indigo-600 border-2 border-white shadow cursor-crosshair flex items-center justify-center"
+                  className="w-3.5 h-3.5 rounded-full bg-[#D62828] border-2 border-white shadow cursor-crosshair flex items-center justify-center"
                 >
                   <span className="w-1 h-1 rounded-full bg-white" />
                 </div>
@@ -4385,7 +4385,7 @@ function GanttView({
           <GripVertical className="w-4 h-4 shrink-0 text-white/70" />
           <span className={`px-1.5 py-0.5 text-[10px] rounded uppercase font-bold ${
             groupDrag.kind === 'project'
-              ? 'bg-indigo-500/30 text-indigo-100'
+              ? 'bg-orange-500/30 text-[#EAE2B7]'
               : 'bg-teal-500/30 text-teal-100'
           }`}>{groupDrag.kind === 'project' ? 'Project' : 'Product'}</span>
           <span className="truncate font-semibold">{groupDrag.name}</span>
@@ -4398,7 +4398,7 @@ function GanttView({
               type="button"
               aria-pressed={ganttExpanded}
               onClick={onToggleGanttFocus}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 px-2.5 py-1 font-semibold text-indigo-700 dark:text-indigo-300 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 px-2.5 py-1 font-semibold text-[#b51f1f] dark:text-[#FCBF49] transition-colors"
               title="Show Gantt controls and exit expanded view"
             >
               <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -4407,16 +4407,16 @@ function GanttView({
             <button
               type="button"
               onClick={onExpandAll}
-              className="flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
               title="Shortcut: E"
             >
-              <Maximize2 className="w-3.5 h-3.5 text-indigo-600" />
+              <Maximize2 className="w-3.5 h-3.5 text-[#D62828]" />
               <span>{expandLabel}</span>
             </button>
             <button
               type="button"
               onClick={onCollapseAll}
-              className="flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
               title="Shortcut: C"
             >
               <Minimize2 className="w-3.5 h-3.5 text-slate-500" />
@@ -4445,7 +4445,7 @@ function GanttView({
                   onClick={() => setPeriodPreset(p.id)}
                   className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${
                     periodPreset === p.id
-                      ? 'bg-indigo-600 text-white shadow-xs'
+                      ? 'bg-[#D62828] text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -4471,7 +4471,7 @@ function GanttView({
               onClick={() => setShowDependencyArrows((prev) => !prev)}
               className={`flex items-center gap-1 px-2 py-1 rounded-lg font-semibold border transition-colors ${
                 showDependencyArrows
-                  ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+                  ? 'bg-amber-50 dark:bg-amber-950/70 text-[#b51f1f] dark:text-[#FCBF49] border-amber-200 dark:border-amber-800'
                   : 'bg-stone-100 dark:bg-slate-800 text-slate-500 border-transparent'
               }`}
               title="Toggle dependency wires"
@@ -4496,7 +4496,7 @@ function GanttView({
               step="0.05"
               value={zoomScale}
               onChange={(e) => setZoomScale(Number(e.target.value))}
-              className="w-16 accent-indigo-600 cursor-pointer"
+              className="w-16 accent-[#F77F00] cursor-pointer"
               title="Hold Alt + Mouse Wheel on the Gantt to zoom smoothly"
             />
             <button
@@ -4519,7 +4519,7 @@ function GanttView({
             onClick={onToggleGanttFocus}
             className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900"
           >
-            <Maximize2 className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+            <Maximize2 className="h-3.5 w-3.5 text-[#D62828]" aria-hidden="true" />
             <span>Expand Gantt</span>
           </button>
         )}
@@ -4533,7 +4533,7 @@ function GanttView({
               type="button"
               aria-pressed={ganttExpanded}
               onClick={onToggleGanttFocus}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-semibold transition-colors"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-[#b51f1f] dark:text-[#FCBF49] font-semibold transition-colors"
               title="Hide Gantt controls and expand Gantt chart"
             >
               <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -4542,15 +4542,15 @@ function GanttView({
           )}
           <button
             onClick={onExpandAll}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
             title="Shortcut: E"
           >
-            <Maximize2 className="w-3.5 h-3.5 text-indigo-600" />
+            <Maximize2 className="w-3.5 h-3.5 text-[#D62828]" />
             <span>{expandLabel}</span>
           </button>
           <button
             onClick={onCollapseAll}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/60 text-slate-700 dark:text-slate-200 font-semibold transition-colors"
             title="Shortcut: C"
           >
             <Minimize2 className="w-3.5 h-3.5 text-slate-500" />
@@ -4563,7 +4563,7 @@ function GanttView({
             </select>
             {bulkStatus === 'blocked' && <input aria-label="Blocked reason for selected tasks" placeholder="Blocked reason" value={bulkReason}
               onChange={event => setBulkReason(event.target.value)} className="rounded-lg border px-2 py-1 dark:bg-slate-900" />}
-            <button type="button" className="rounded-lg bg-indigo-600 text-white px-2 py-1 disabled:opacity-50"
+            <button type="button" className="rounded-lg bg-[#D62828] text-white px-2 py-1 disabled:opacity-50"
               disabled={bulkStatus === 'blocked' && !bulkReason.trim()}
               onClick={() => onBulkStatusChange(checkedTasks, bulkStatus, bulkReason.trim())}>Apply to {checkedTasks.length} selected</button>
           </div>}
@@ -4594,7 +4594,7 @@ function GanttView({
 
           {/* Period Filter Buttons: By Week, By Month, By Quarter, By Year, Custom */}
           <div className="flex items-center gap-1 bg-stone-100 dark:bg-slate-800 p-1 rounded-lg border border-stone-200 dark:border-slate-700">
-            <Calendar className="w-3.5 h-3.5 text-indigo-600 ml-1" />
+            <Calendar className="w-3.5 h-3.5 text-[#D62828] ml-1" />
             <span className="text-[11px] font-bold text-slate-500 px-1">Period:</span>
             {[
               { id: 'week', label: 'By Week' },
@@ -4608,7 +4608,7 @@ function GanttView({
                 onClick={() => setPeriodPreset(p.id)}
                 className={`px-2 py-0.5 rounded-md text-[11px] font-bold transition-colors ${
                   periodPreset === p.id
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-[#D62828] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -4644,7 +4644,7 @@ function GanttView({
             onClick={() => setShowDependencyArrows((prev) => !prev)}
             className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-semibold border transition-colors ${
               showDependencyArrows
-                ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+                ? 'bg-amber-50 dark:bg-amber-950/70 text-[#b51f1f] dark:text-[#FCBF49] border-amber-200 dark:border-amber-800'
                 : 'bg-stone-100 dark:bg-slate-800 text-slate-500 border-transparent'
             }`}
             title="Drag the ● handle on the right of any bar onto another bar to link them, or click × on a wire to unlink"
@@ -4656,13 +4656,13 @@ function GanttView({
 
         {/* Right Controls: Daily Member Capacity Overlay + Alt+MouseWheel Zoom Controls */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-indigo-50/95 dark:bg-indigo-950/90 px-2.5 py-1 rounded-lg border border-indigo-200 dark:border-indigo-800">
-            <Gauge className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-            <span className="font-semibold text-indigo-900 dark:text-indigo-200 text-[11px]">Daily Weight:</span>
+          <div className="flex items-center gap-1.5 bg-amber-50/95 dark:bg-amber-950/90 px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-800">
+            <Gauge className="w-3.5 h-3.5 text-[#D62828] dark:text-[#FCBF49]" />
+            <span className="font-semibold text-amber-900 dark:text-[#EAE2B7] text-[11px]">Daily Weight:</span>
             <select
               value={overlayMemberId}
               onChange={(e) => setOverlayMemberId(e.target.value)}
-              className="bg-transparent font-bold text-indigo-700 dark:text-indigo-300 focus:outline-none cursor-pointer text-[11px]"
+              className="bg-transparent font-bold text-[#b51f1f] dark:text-[#FCBF49] focus:outline-none cursor-pointer text-[11px]"
             >
               <option value="all" className="bg-white dark:bg-slate-900">
                 All Assignees (Sum / 10 + Per Assignee)
@@ -4696,7 +4696,7 @@ function GanttView({
               step="0.05"
               value={zoomScale}
               onChange={(e) => setZoomScale(Number(e.target.value))}
-              className="w-16 accent-indigo-600 cursor-pointer"
+              className="w-16 accent-[#F77F00] cursor-pointer"
               title="Hold Alt + Mouse Wheel on the Gantt to zoom smoothly"
             />
             <button
@@ -4718,7 +4718,7 @@ function GanttView({
                 onClick={() => setZoom(z)}
                 className={`px-2 py-0.5 rounded-md font-semibold capitalize transition-colors text-[11px] ${
                   zoom === z
-                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                    ? 'bg-white dark:bg-slate-900 text-[#D62828] dark:text-[#FCBF49] shadow-xs'
                     : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -4776,8 +4776,8 @@ function GanttView({
                     title={ganttGroupBy === 'assignee' ? 'Switch to Project / Product grouping' : 'Switch to Assignee grouping'}
                     className={`inline-flex items-center gap-1 rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] normal-case tracking-normal font-semibold border transition-all ${
                       ganttGroupBy === 'assignee'
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs hover:bg-indigo-700'
-                        : 'bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300'
+                        ? 'bg-[#D62828] text-white border-[#D62828] shadow-xs hover:bg-[#b51f1f]'
+                        : 'bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:border-[#F77F00] hover:text-[#D62828] dark:hover:text-[#FCBF49]'
                     }`}
                   >
                     <Users className="w-3 h-3" />
@@ -4790,8 +4790,8 @@ function GanttView({
                     title={hideDoneTasks ? 'Show completed (Done) tasks' : 'Hide completed (Done) tasks'}
                     className={`inline-flex items-center gap-1 rounded-lg px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] normal-case tracking-normal font-semibold border transition-all ${
                       hideDoneTasks
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs hover:bg-indigo-700'
-                        : 'bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300'
+                        ? 'bg-[#D62828] text-white border-[#D62828] shadow-xs hover:bg-[#b51f1f]'
+                        : 'bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 border-stone-300 dark:border-slate-600 hover:border-[#F77F00] hover:text-[#D62828] dark:hover:text-[#FCBF49]'
                     }`}
                   >
                     {hideDoneTasks ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -4808,12 +4808,12 @@ function GanttView({
                   {!compactTimeline && <button type="button" aria-pressed={columnLocked}
                     title={columnLocked ? 'Unlock task column width' : 'Lock task column width'}
                     onClick={() => setColumnLocked(previous => !previous)}
-                    className="shrink-0 rounded p-1 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-colors">
+                    className="shrink-0 rounded p-1 text-[#D62828] dark:text-[#FCBF49] hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
                     {columnLocked ? <Lock size={13} /> : <Unlock size={13} />}
                   </button>}
                 </div>
                 {!compactTimeline && !columnLocked && <span {...resizeHandle('column')}
-                  title="Drag to resize the task column" className="absolute inset-y-0 right-0 z-10 w-2 cursor-col-resize touch-none border-r-2 border-indigo-300 hover:bg-indigo-400 focus:bg-indigo-400" />}
+                  title="Drag to resize the task column" className="absolute inset-y-0 right-0 z-10 w-2 cursor-col-resize touch-none border-r-2 border-orange-300 hover:bg-orange-400 focus:bg-orange-400" />}
               </div>
               <div className="flex flex-col relative">
                 <div className="flex h-5">
@@ -4852,10 +4852,10 @@ function GanttView({
             </div>
 
             {/* STICKY HEADER ROW 2: DAILY PERSON WEIGHT OVERLAY (Per Assignee & All Assignees / 10) */}
-            <div className="flex sticky top-16 z-40 bg-indigo-50/95 dark:bg-slate-900/95 backdrop-blur border-b border-indigo-200/80 dark:border-slate-700 h-8">
+            <div className="flex sticky top-16 z-40 bg-amber-50/95 dark:bg-slate-900/95 backdrop-blur border-b border-amber-200/80 dark:border-slate-700 h-8">
               <div
                 style={{ width: `${leftColWidth}px` }}
-                className="shrink-0 sticky left-0 z-50 bg-indigo-50 dark:bg-slate-900 px-4 text-[11px] font-bold text-indigo-900 dark:text-indigo-300 border-r-2 border-stone-300 dark:border-slate-700 flex items-center justify-between shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)]"
+                className="shrink-0 sticky left-0 z-50 bg-amber-50 dark:bg-slate-900 px-4 text-[11px] font-bold text-amber-900 dark:text-[#FCBF49] border-r-2 border-stone-300 dark:border-slate-700 flex items-center justify-between shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)]"
               >
                 <span>
                   {compactTimeline ? 'Daily weight / 10' : <>Daily Weight (
@@ -4929,13 +4929,13 @@ function GanttView({
                       title={tooltipText}
                       tabIndex={overloaded ? 0 : undefined}
                       aria-label={tooltipText}
-                      className={`shrink-0 border-r border-indigo-200/40 dark:border-slate-800 flex items-center justify-center text-[10px] font-extrabold transition-colors ${
+                      className={`shrink-0 border-r border-amber-200/40 dark:border-slate-800 flex items-center justify-center text-[10px] font-extrabold transition-colors ${
                         overloaded
                           ? 'bg-rose-600 text-white'
                           : nearCap
                           ? 'bg-amber-400/90 text-slate-950'
                           : load > 0
-                          ? 'bg-indigo-500/20 text-indigo-900 dark:text-indigo-200'
+                          ? 'bg-orange-500/20 text-amber-900 dark:text-[#EAE2B7]'
                           : 'text-slate-300 dark:text-slate-700'
                       }`}
                     >
@@ -4963,7 +4963,7 @@ function GanttView({
 
               {(ganttGroupBy === 'assignee' ? groupedByAssignee.length : groupedHierarchy.length) === 0 ? (
                 <div className="py-16 text-center space-y-2.5">
-                  <Sparkles className="w-10 h-10 text-indigo-400 mx-auto mb-2" />
+                  <Sparkles className="w-10 h-10 text-[#FCBF49] mx-auto mb-2" />
                   <p className="font-semibold text-base">
                     {hideDoneTasks && doneTaskCount > 0
                       ? 'All matching tasks are marked Done and currently hidden'
@@ -4973,7 +4973,7 @@ function GanttView({
                     <button
                       type="button"
                       onClick={() => setHideDoneTasks(false)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#D62828] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#b51f1f] transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Show Done ({doneTaskCount})</span>
@@ -4997,7 +4997,7 @@ function GanttView({
                           style={{ width: `${leftColWidth}px`, height: `${groupRowHeight}px` }}
                           className="gantt-group-label sticky left-0 z-30 bg-stone-100 dark:bg-slate-800 px-4 flex items-center justify-between border-r-2 border-stone-300 dark:border-slate-700 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)]"
                         >
-                          <div className="flex min-w-0 items-center gap-2 font-bold text-sm text-indigo-950 dark:text-indigo-200">
+                          <div className="flex min-w-0 items-center gap-2 font-bold text-sm text-amber-950 dark:text-[#EAE2B7]">
                             {groupCollapsed ? <ChevronRight className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
                             {group.user ? (
                               <span className={`w-6 h-6 rounded-full ${group.user.color} text-white text-[10px] font-bold flex items-center justify-center shrink-0`}>
@@ -5008,7 +5008,7 @@ function GanttView({
                                 ?
                               </span>
                             )}
-                            <span className="px-1.5 py-0.5 text-[10px] rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 uppercase shrink-0">
+                            <span className="px-1.5 py-0.5 text-[10px] rounded bg-amber-100 dark:bg-amber-950 text-[#b51f1f] dark:text-[#FCBF49] uppercase shrink-0">
                               Assignee
                             </span>
                             <span className="truncate">{group.name}</span>
@@ -5040,7 +5040,7 @@ function GanttView({
                         title={onGroupMenu ? 'Right-click for project actions' : pl.description || undefined}
                         className={[
                           'flex items-center bg-stone-100/90 dark:bg-slate-800/80 cursor-pointer hover:bg-stone-200/60 dark:hover:bg-slate-800 transition-all duration-150 relative',
-                          groupDrag?.kind === 'project' && groupDrag.id === pl.id ? 'opacity-30 scale-[0.97] ring-2 ring-dashed ring-indigo-400 dark:ring-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/30' : '',
+                          groupDrag?.kind === 'project' && groupDrag.id === pl.id ? 'opacity-30 scale-[0.97] ring-2 ring-dashed ring-[#F77F00] dark:ring-[#FCBF49] bg-amber-50/50 dark:bg-amber-950/30' : '',
                           groupDrag?.kind === 'project' && groupDrag.overId === pl.id && groupDrag.id !== pl.id ? 'drag-drop-target-project' : '',
                         ].filter(Boolean).join(' ')}
                       >
@@ -5048,13 +5048,13 @@ function GanttView({
                           style={{ width: `${leftColWidth}px`, height: `${groupRowHeight}px` }}
                           className="gantt-group-label sticky left-0 z-30 bg-stone-100 dark:bg-slate-800 px-4 flex items-center justify-between border-r-2 border-stone-300 dark:border-slate-700 shadow-[4px_0_8px_-2px_rgba(0,0,0,0.08)]"
                         >
-                          <div className="flex min-w-0 items-center gap-2 font-bold text-sm text-indigo-950 dark:text-indigo-200">
+                          <div className="flex min-w-0 items-center gap-2 font-bold text-sm text-amber-950 dark:text-[#EAE2B7]">
                             {onReorderGroup && <span
                               onPointerDown={e => beginGroupDrag(e, 'project', pl)}
                               onClick={event => event.stopPropagation()} title="Drag to reorder projects" aria-label={'Drag project ' + pl.name}
-                              className="cursor-grab active:cursor-grabbing text-slate-400 hover:text-indigo-600 transition-transform select-none touch-none"><GripVertical className="w-4 h-4" /></span>}
+                              className="cursor-grab active:cursor-grabbing text-slate-400 hover:text-[#D62828] transition-transform select-none touch-none"><GripVertical className="w-4 h-4" /></span>}
                             {plCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                            <span className="px-1.5 py-0.5 text-[10px] rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 uppercase">
+                            <span className="px-1.5 py-0.5 text-[10px] rounded bg-amber-100 dark:bg-amber-950 text-[#b51f1f] dark:text-[#FCBF49] uppercase">
                               Project
                             </span>
                             <span className="truncate">{pl.name} <small>{itemNumber(pl.id)}</small></span>
@@ -5149,7 +5149,7 @@ function GanttView({
                         markerHeight="6"
                         orient="auto-start-reverse"
                       >
-                        <path d="M 0 1 L 8 5 L 0 9 z" fill="#6366f1" />
+                        <path d="M 0 1 L 8 5 L 0 9 z" fill="#F77F00" />
                       </marker>
                     </defs>
                     {dependencyPaths.map((w) => (
@@ -5157,7 +5157,7 @@ function GanttView({
                         <path
                           d={w.d}
                           fill="none"
-                          stroke="#6366f1"
+                          stroke="#F77F00"
                           strokeWidth="1.8"
                           strokeDasharray="4 2"
                           markerEnd="url(#dep-arrow)"
@@ -5202,7 +5202,7 @@ function GanttView({
           </div>
         </div>
         {!compactTimeline && <div {...resizeHandle('panel')} title="Drag to resize the Gantt panel"
-          className="h-2 shrink-0 cursor-row-resize touch-none border-t bg-stone-100 hover:bg-indigo-300 focus:bg-indigo-300 dark:bg-slate-800" />}
+          className="h-2 shrink-0 cursor-row-resize touch-none border-t bg-stone-100 hover:bg-orange-300 focus:bg-orange-300 dark:bg-slate-800" />}
       </div>
     </div>
   );
@@ -5233,7 +5233,7 @@ function TaskDraftRange({ task, onCommit, disabled }) {
   const committed = useRef(Number(task.weight) || 1);
   useEffect(() => { committed.current = Number(task.weight) || 1; }, [task.id, task.weight]);
   const commit = () => { if (draft !== committed.current) { committed.current = draft; onCommit(task.id, { weight: draft }); } };
-  return <input type="range" min="1" max="10" disabled={disabled} value={draft} onChange={(event) => setDraft(Number(event.target.value))} onPointerUp={commit} onKeyUp={commit} onBlur={commit} className="w-full accent-indigo-600 cursor-pointer" />;
+  return <input type="range" min="1" max="10" disabled={disabled} value={draft} onChange={(event) => setDraft(Number(event.target.value))} onPointerUp={commit} onKeyUp={commit} onBlur={commit} className="w-full accent-[#F77F00] cursor-pointer" />;
 }
 
 // ============================================================================
@@ -5339,7 +5339,7 @@ function TaskSidePanel({
                     Overdue
                   </span>
                 )}
-                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-[#b51f1f] dark:text-[#FCBF49]">
                   Weight {task.weight ?? 5}/10
                 </span>
                 {Number(task.blocked_days) > 0 && (
@@ -5359,14 +5359,14 @@ function TaskSidePanel({
 
             <span className="text-xs font-semibold text-slate-500">Task {itemNumber(task.id)}</span>
             <TaskDraftField key={`${task.id}:title`} taskId={task.id} field="title" value={task.title} onCommit={onUpdateTask} disabled={!canEdit}
-              className="w-full font-bold text-lg text-slate-900 dark:text-white bg-transparent border-b border-transparent focus:border-indigo-500 focus:outline-none disabled:opacity-70" />
+              className="w-full font-bold text-lg text-slate-900 dark:text-white bg-transparent border-b border-transparent focus:border-[#F77F00] focus:outline-none disabled:opacity-70" />
 
             <div className="space-y-1.5">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Task description
             </label>
             <TaskDraftField key={`${task.id}:details`} taskId={task.id} field="details" value={task.details || ''} onCommit={onUpdateTask} disabled={!canEdit} multiline rows={3}
-              className="w-full rounded-xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-800 p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60" />
+              className="w-full rounded-xl bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-800 p-3 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#F77F00] disabled:opacity-60" />
           </div>
 
             {!canEdit && (
@@ -5391,7 +5391,7 @@ function TaskSidePanel({
               <button
                 disabled={!canEdit}
                 onClick={() => onRequestSplitTask(task)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold text-xs shadow-xs"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#D62828] hover:bg-[#b51f1f] disabled:opacity-40 text-white font-semibold text-xs shadow-xs"
               >
                 <Scissors className="w-3.5 h-3.5" />
                 <span>Split Task</span>
@@ -5468,7 +5468,7 @@ function TaskSidePanel({
                 <label className="font-bold text-slate-700 dark:text-slate-200">
                   Task Daily Weight (Color Intensity & Person Capacity / 10)
                 </label>
-                <span className="px-2 py-0.5 rounded bg-indigo-600 text-white font-extrabold text-xs">
+                <span className="px-2 py-0.5 rounded bg-[#D62828] text-white font-extrabold text-xs">
                   {task.weight ?? 5} / 10
                 </span>
               </div>
@@ -5503,9 +5503,9 @@ function TaskSidePanel({
             </div>
 
             {/* Manager Planned Days vs Assignee Actual Days + Blocked Days */}
-            <div className="col-span-2 p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/80 grid grid-cols-3 gap-2.5">
+            <div className="col-span-2 p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80 grid grid-cols-3 gap-2.5">
               <div>
-                <label className="text-indigo-900 dark:text-indigo-300 font-bold block mb-1 text-[11px]">
+                <label className="text-amber-900 dark:text-[#FCBF49] font-bold block mb-1 text-[11px]">
                   Planned Time (Days)
                 </label>
                 <TaskDraftNumber taskId={task.id} field="planned_days" value={task.planned_days ?? 0} onCommit={onUpdateTask}
@@ -5566,7 +5566,7 @@ function TaskSidePanel({
             <label className="col-span-2 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
               <input type="checkbox" checked={depsEnabled} disabled={!canEdit}
                 onChange={(event) => onUpdateTask(task.id, { dependencies_enabled: event.target.checked })}
-                className="accent-indigo-600" />
+                className="accent-[#F77F00]" />
               Enable task dependencies
             </label>
             {!depsEnabled && <p className="col-span-2 text-[11px] text-slate-500">Existing links are kept, but they will not move dates until dependencies are enabled again.</p>}
@@ -5575,10 +5575,10 @@ function TaskSidePanel({
             <details open className="col-span-2 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 space-y-4">
               <summary className="flex flex-wrap items-center justify-between gap-2 cursor-pointer" title="Show or hide dependency controls. Existing links remain active.">
                 <div className="flex items-center gap-1.5 font-bold text-slate-800 dark:text-slate-100">
-                  <GitBranch className="w-4 h-4 text-indigo-600" />
+                  <GitBranch className="w-4 h-4 text-[#D62828]" />
                   <span>Task dependencies</span>
                 </div>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-[#b51f1f] dark:text-[#FCBF49]">
                   Dates adjust automatically
                 </span>
               </summary>
@@ -5661,7 +5661,7 @@ function TaskSidePanel({
                         <button
                           type="button"
                           onClick={() => onSelectOtherTask(prereq.id)}
-                          className="text-left font-semibold text-indigo-600 dark:text-indigo-400 hover:underline truncate flex-1"
+                          className="text-left font-semibold text-[#D62828] dark:text-[#FCBF49] hover:underline truncate flex-1"
                         >
                           ← {prereq.title} ({STATUS_META[prereq.status]?.label}, Ends {prereq.due_date || '—'})
                         </button>
@@ -5706,7 +5706,7 @@ function TaskSidePanel({
                         onUpdateTask(task.id, { depends_on_ids: [...prerequisiteIds, prereqDepToAdd] });
                         setPrereqDepToAdd('');
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shrink-0"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#D62828] hover:bg-[#b51f1f] text-white font-semibold text-xs shrink-0"
                     >
                       Add Prerequisite
                     </button>
@@ -5733,7 +5733,7 @@ function TaskSidePanel({
                         <button
                           type="button"
                           onClick={() => onSelectOtherTask(child.id)}
-                          className="text-left font-semibold text-indigo-600 dark:text-indigo-400 hover:underline truncate flex-1"
+                          className="text-left font-semibold text-[#D62828] dark:text-[#FCBF49] hover:underline truncate flex-1"
                         >
                           → {child.title} (Starts {child.start_date || '—'})
                         </button>
@@ -5782,7 +5782,7 @@ function TaskSidePanel({
                         });
                         setChildDepToAdd('');
                       }}
-                      className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shrink-0"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#D62828] hover:bg-[#b51f1f] text-white font-semibold text-xs shrink-0"
                     >
                       Link Next Task
                     </button>
@@ -5841,7 +5841,7 @@ function TaskSidePanel({
                 }}
                 disabled={currentUser.role === 'viewer'}
                 placeholder={currentUser.role === 'viewer' ? 'View only' : 'Write a comment on this task...'}
-                className="flex-1 px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="flex-1 px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-[#F77F00]"
               />
               <button
                 disabled={currentUser.role === 'viewer'}
@@ -5849,7 +5849,7 @@ function TaskSidePanel({
                   onAddComment(task.id, commentInput);
                   setCommentInput('');
                 }}
-                className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1"
+                className="px-3 py-2 rounded-xl bg-[#D62828] hover:bg-[#b51f1f] text-white text-xs font-semibold flex items-center gap-1"
               >
                 <Send className="w-3.5 h-3.5" />
               </button>
@@ -5873,7 +5873,7 @@ function TaskSidePanel({
                       <span className="font-semibold text-slate-800 dark:text-slate-200">
                         {userMap[a.actor_id]?.name || 'System'}
                       </span>{' '}
-                      changed <span className="font-semibold text-indigo-600 dark:text-indigo-400">{auditLabels[a.field] || a.field.replaceAll('_', ' ')}</span>:{' '}
+                      changed <span className="font-semibold text-[#D62828] dark:text-[#FCBF49]">{auditLabels[a.field] || a.field.replaceAll('_', ' ')}</span>:{' '}
                       <span className="line-through opacity-75">{auditValue(a.field, a.old_value)}</span> →{' '}
                       <span className="font-semibold text-slate-900 dark:text-white">{auditValue(a.field, a.new_value)}</span>
                     </div>
@@ -5990,7 +5990,7 @@ function KanbanView({
       {/* Kanban Sorting Bar */}
       <div className="kanban-toolbar circuit-strip bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs px-4 py-2.5 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
-          <ArrowUpDown className="w-4 h-4 text-indigo-600" />
+          <ArrowUpDown className="w-4 h-4 text-[#D62828]" />
           <span className="font-bold text-slate-700 dark:text-slate-200">Sort Kanban Cards By:</span>
           {[
             { id: 'priority', label: 'Priority (P1 → P4)' },
@@ -6005,7 +6005,7 @@ function KanbanView({
               onClick={() => setSortBy(opt.id)}
               className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
                 sortBy === opt.id
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-[#D62828] text-white shadow-xs'
                   : 'bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200'
               }`}
             >
@@ -6043,7 +6043,7 @@ function KanbanView({
               }}
               className={`circuit-card rounded-2xl p-3.5 border transition-all duration-200 flex flex-col max-h-[680px] ${
                 isOver
-                  ? 'bg-indigo-50/90 dark:bg-indigo-950/50 border-indigo-400 ring-2 ring-indigo-400 scale-[1.01]'
+                  ? 'bg-amber-50/90 dark:bg-amber-950/50 border-[#F77F00] ring-2 ring-[#F77F00] scale-[1.01]'
                   : 'bg-stone-100/85 dark:bg-slate-900/80 border-stone-200 dark:border-slate-800'
               }`}
             >
@@ -6072,7 +6072,7 @@ function KanbanView({
                     }
                   }}
                   placeholder="＋ Quick add task..."
-                  className="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs border border-stone-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="flex-1 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs border border-stone-200/80 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#F77F00]"
                 />
               </div>
 
@@ -6122,7 +6122,7 @@ function KanbanView({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1 flex-wrap">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 truncate max-w-[140px]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#b51f1f] dark:text-[#FCBF49] truncate max-w-[140px]">
                           {pl?.name} · {proj?.name}
                         </span>
                         <div className="flex items-center gap-1">
@@ -6147,7 +6147,7 @@ function KanbanView({
                       {depTasks.length > 0 && (
                         <div
                           title={`Waits for: ${depTasks.map((d) => d.title).join(', ')}`}
-                          className="text-[10px] text-indigo-800 dark:text-indigo-300 bg-white/70 dark:bg-slate-900/70 px-2 py-1 rounded-lg flex items-center gap-1 truncate"
+                          className="text-[10px] text-amber-900 dark:text-[#FCBF49] bg-white/70 dark:bg-slate-900/70 px-2 py-1 rounded-lg flex items-center gap-1 truncate"
                         >
                           <GitBranch className="w-3 h-3 shrink-0" />
                           <span className="truncate">
@@ -6170,7 +6170,7 @@ function KanbanView({
                           <span className={overdue ? 'text-rose-600 dark:text-rose-400 font-bold' : ''}>
                             {getPlannedEndDate(task) ? formatShortDate(getPlannedEndDate(task)) : 'No date'}
                           </span>
-                          <span className="px-1.5 py-0.2 rounded bg-white/80 dark:bg-slate-800 font-bold text-[10px] text-indigo-700 dark:text-indigo-300">
+                          <span className="px-1.5 py-0.2 rounded bg-white/80 dark:bg-slate-800 font-bold text-[10px] text-[#b51f1f] dark:text-[#FCBF49]">
                             Plan: {task.planned_days ?? 1}d
                           </span>
                           {Number(task.actual_days) > 0 && (
@@ -6284,7 +6284,7 @@ function TeamWorkloadView({ users, tasks, onSelectMember }) {
                   className={`text-xs font-extrabold px-2.5 py-1 rounded-full ${
                     todayWeight > DAILY_PERSON_MAX_WEIGHT
                       ? 'bg-rose-600 text-white'
-                      : 'bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
+                      : 'bg-amber-50 dark:bg-amber-950 text-[#b51f1f] dark:text-[#FCBF49]'
                   }`}
                 >
                   Today: {todayWeight}/10 W
@@ -6310,8 +6310,8 @@ function TeamWorkloadView({ users, tasks, onSelectMember }) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900">
-                <span className="font-semibold text-indigo-900 dark:text-indigo-300">
+              <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+                <span className="font-semibold text-amber-900 dark:text-[#FCBF49]">
                   Planned: <strong>{totalPlannedDays}d</strong>
                 </span>
                 <span className="font-semibold text-emerald-700 dark:text-emerald-400">
@@ -6409,7 +6409,7 @@ function SettingsView({
                   setNewPlName('');
                   pushToast('success', 'Project Added', `Created Project "${newPlName.trim()}".`);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+                className="px-3 py-1.5 rounded-xl bg-[#D62828] text-white text-xs font-semibold"
               >
                 + Add Project
               </button>
@@ -6440,9 +6440,9 @@ function SettingsView({
                   className="circuit-card p-4 rounded-xl bg-stone-50 dark:bg-slate-800/60 border border-stone-200 dark:border-slate-800 space-y-2 cursor-grab active:cursor-grabbing transition-transform hover:scale-[1.01]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm text-indigo-950 dark:text-indigo-200">
+                    <span className="font-bold text-sm text-amber-950 dark:text-[#EAE2B7]">
                       Project: {pl.name}
-                      {pl.archived && <button type="button" className="ml-2 text-indigo-600" onClick={() => setProductLines(previous => previous.map(project => project.id === pl.id ? { ...project, archived: false } : project))}>Restore project</button>}
+                      {pl.archived && <button type="button" className="ml-2 text-[#D62828]" onClick={() => setProductLines(previous => previous.map(project => project.id === pl.id ? { ...project, archived: false } : project))}>Restore project</button>}
                     </span>
                     <span className="text-xs text-slate-400">{plProjects.length} products</span>
                   </div>
@@ -6463,7 +6463,7 @@ function SettingsView({
                               )
                             )
                           }
-                          className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                          className="text-[11px] font-semibold text-[#D62828] dark:text-[#FCBF49] hover:underline"
                         >
                           {proj.archived ? 'Unarchive' : 'Archive'}
                         </button>
@@ -6524,7 +6524,7 @@ function SettingsView({
                   setNewUserEmail('');
                   pushToast('success', 'User Invited', `Invited ${newUserName} (${newUserRole}).`);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+                className="px-3 py-1.5 rounded-xl bg-[#D62828] text-white text-xs font-semibold"
               >
                 Invite User
               </button>
@@ -6616,7 +6616,7 @@ function CreateProjectProductModal({ initialProjectId, productLines, onClose, on
           <button
             onClick={() => setMode('product')}
             className={`py-2 rounded-lg transition-all ${
-              mode === 'product' ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-xs' : 'text-slate-500'
+              mode === 'product' ? 'bg-white dark:bg-slate-900 text-[#D62828] shadow-xs' : 'text-slate-500'
             }`}
           >
             + Add Product to Project
@@ -6624,7 +6624,7 @@ function CreateProjectProductModal({ initialProjectId, productLines, onClose, on
           <button
             onClick={() => setMode('project')}
             className={`py-2 rounded-lg transition-all ${
-              mode === 'project' ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-xs' : 'text-slate-500'
+              mode === 'project' ? 'bg-white dark:bg-slate-900 text-[#D62828] shadow-xs' : 'text-slate-500'
             }`}
           >
             + Create New Project
@@ -6697,7 +6697,7 @@ function CreateProjectProductModal({ initialProjectId, productLines, onClose, on
                 onCreateProject(projectName.trim(), productName.trim());
               }
             }}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#D62828] hover:bg-[#b51f1f] text-white"
           >
             Create Now
           </button>
@@ -6756,7 +6756,7 @@ function NewTaskModal({ noteDraft, initialProjectId, initialProductId, productLi
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Verify optical smoke labyrinth threshold"
-              className="w-full px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F77F00]"
             />
           </div>
 
@@ -6860,7 +6860,7 @@ function NewTaskModal({ noteDraft, initialProjectId, initialProductId, productLi
               />
             </div>
             <div>
-              <label className="font-semibold text-indigo-600 dark:text-indigo-400 block mb-1">
+              <label className="font-semibold text-[#D62828] dark:text-[#FCBF49] block mb-1">
                 Planned Time (Days)
               </label>
               <input
@@ -6869,7 +6869,7 @@ function NewTaskModal({ noteDraft, initialProjectId, initialProductId, productLi
                 min="0.5"
                 value={plannedDays}
                 onChange={(e) => setPlannedDays(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 font-bold text-indigo-700 dark:text-indigo-300"
+                className="w-full px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 font-bold text-[#b51f1f] dark:text-[#FCBF49]"
               />
             </div>
             <div>
@@ -6909,7 +6909,7 @@ function NewTaskModal({ noteDraft, initialProjectId, initialProductId, productLi
                   return (
                     <span
                       key={pid}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/70 text-[#b51f1f] dark:text-[#FCBF49] border border-amber-200 dark:border-amber-800 text-[11px] font-semibold"
                     >
                       <span>{pt?.title || pid}</span>
                       <button
@@ -7019,7 +7019,7 @@ function NewTaskModal({ noteDraft, initialProjectId, initialProductId, productLi
                 setSaving(false);
               }
             }}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#D62828] hover:bg-[#b51f1f] text-white disabled:opacity-50"
           >
             {saving ? 'Creating…' : 'Create Task'}
           </button>
@@ -7052,7 +7052,7 @@ function SplitTaskModal({ task, users, onClose, onSplit }) {
         className="circuit-modal-header bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-stone-200 dark:border-slate-800 space-y-4"
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+          <div className="flex items-center gap-2 text-[#D62828] dark:text-[#FCBF49]">
             <Scissors className="w-5 h-5" />
             <h3 className="font-bold text-lg">Split Task into 2 Dependent Tasks</h3>
           </div>
@@ -7063,7 +7063,7 @@ function SplitTaskModal({ task, users, onClose, onSplit }) {
 
         <div className="space-y-3 text-xs">
           <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200 dark:border-slate-700 space-y-2">
-            <div className="font-bold text-indigo-600 dark:text-indigo-400">Part 1 (Prerequisite Task)</div>
+            <div className="font-bold text-[#D62828] dark:text-[#FCBF49]">Part 1 (Prerequisite Task)</div>
             <div>
               <label className="text-slate-500 block mb-1">Part 1 Title</label>
               <input
@@ -7086,8 +7086,8 @@ function SplitTaskModal({ task, users, onClose, onSplit }) {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 space-y-2">
-            <div className="font-bold text-indigo-700 dark:text-indigo-300">
+          <div className="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2">
+            <div className="font-bold text-[#b51f1f] dark:text-[#FCBF49]">
               Part 2 (Automatically Wired to Depend on Part 1)
             </div>
             <div>
@@ -7146,7 +7146,7 @@ function SplitTaskModal({ task, users, onClose, onSplit }) {
                 part2AssigneeId,
               })
             }
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#D62828] hover:bg-[#b51f1f] text-white flex items-center gap-1.5"
           >
             <Scissors className="w-3.5 h-3.5" />
             <span>Confirm Split & Wire Dependency</span>

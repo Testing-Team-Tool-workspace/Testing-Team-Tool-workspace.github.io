@@ -956,8 +956,8 @@ export default function HardwareToolsView({ accountId, canConvertNotes, onConver
 
           {/* Engineering Readout Strip */}
           {summary && (
-            <div className="max-w-3xl rounded-xl border border-cyan-500/25 bg-white/90 dark:bg-slate-900/90 p-3.5 shadow-2xs">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400 mb-2">
+            <div className="max-w-3xl rounded-xl border border-[#F77F00]/25 bg-white/90 dark:bg-slate-900/90 p-3.5 shadow-2xs">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#D62828] dark:text-[#FCBF49] mb-2">
                 <Zap className="w-3.5 h-3.5" />
                 <span>Circuit Operating Point</span>
               </div>
@@ -1021,7 +1021,7 @@ export default function HardwareToolsView({ accountId, canConvertNotes, onConver
               </h4>
               <ul className="space-y-1.5 text-xs leading-relaxed">
                 <li>
-                  <strong>Direct Math &amp; Equation Solver (<code className="text-indigo-600 dark:text-cyan-400">SOLVE</code>):</strong> Type equations like{' '}
+                  <strong>Direct Math &amp; Equation Solver (<code className="text-[#D62828] dark:text-[#FCBF49]">SOLVE</code>):</strong> Type equations like{' '}
                   <code className="px-1 py-0.5 rounded bg-stone-100 dark:bg-slate-800">x² - 3x + 1 = 0</code> or{' '}
                   <code className="px-1 py-0.5 rounded bg-stone-100 dark:bg-slate-800">cos(x) = x</code> and press <strong>=</strong> or <strong>SHIFT + CALC</strong>.
                 </li>

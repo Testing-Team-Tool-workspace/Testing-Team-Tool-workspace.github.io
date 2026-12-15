@@ -1,6 +1,10 @@
 # Latest handoff
 
-## 15 December 2026 — Remove #003049 blue from Testing Team palette
+## 15 December 2026 — Replace all indigo/purple UI accents with warm Testing palette
+
+Removed all remaining `indigo-*`, `#6366f1`, and `cyan-*` UI accents across `src/App.tsx` (including `+ New Task`, buttons, focus rings, Gantt controls/arrows, Kanban highlights, modals, and drawers), `src/index.css`, `src/AdminPage.tsx`, `src/Dashboard.tsx`, `src/EmailPreferences.tsx`, `src/PersonalNotes.tsx`, `src/HardwareToolsView.tsx`, `src/ScientificCalculator.tsx`, `src/SmithChartTool.tsx`, and `src/accountAccess.js`, aligning the entire site with the `#D62828` / `#F77F00` / `#FCBF49` / `#EAE2B7` warm palette.
+
+## 15 December 2026 — Remove #003049 blue from Testing Team palette (committed `43491ef`, live on Pages)
 
 Removed `#003049` (Prussian Blue) and its dark-blue variants across the Testing Team workspace (`d:\_Projects\testing-team-tool`), keeping `#D62828` Crimson, `#F77F00` Tangerine Orange, `#FCBF49` Amber Gold, and `#EAE2B7` Warm Cream paired with warm obsidian/espresso (`#14100E` / `#1E1612`), and regenerated `src/assets/testing-banner-bg.jpg` and `src/assets/testing-auth-hero.jpg` without blue.
 

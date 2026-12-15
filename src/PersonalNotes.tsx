@@ -129,20 +129,20 @@ export default function PersonalNotes({ accountId, canConvert, onConvert }: Prop
     <section className="circuit-card rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 px-5 py-4 dark:border-slate-800">
         <div className="flex items-center gap-2">
-          <StickyNote className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
+          <StickyNote className="h-5 w-5 text-[#F77F00] dark:text-[#FCBF49]" />
           <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Notes</h3>
         </div>
         <span className="text-xs text-slate-500 dark:text-slate-400">Private to your account</span>
       </div>
       <div className="space-y-4 p-4 sm:p-5">
-        <div className="rounded-xl border border-cyan-200 bg-cyan-50/40 p-3 dark:border-cyan-900 dark:bg-slate-950/50">
+        <div className="rounded-xl border border-amber-200 bg-amber-50/40 p-3 dark:border-amber-900 dark:bg-slate-950/50">
           <label htmlFor="personal-note-draft" className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-200">Capture an idea or reminder</label>
           <textarea id="personal-note-draft" value={draft} onChange={event => setDraft(event.target.value)}
             maxLength={10000} rows={3} placeholder="Write whatever you want to remember…"
-            className="w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-cyan-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
+            className="w-full resize-y rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900 outline-none focus:border-[#F77F00] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" />
           <div className="mt-2 flex justify-end">
             <button type="button" disabled={!draft.trim() || busy || loading} onClick={addNote}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50">
+              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#D62828] to-[#F77F00] px-3 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50">
               <Plus className="h-4 w-4" /> Save note
             </button>
           </div>
@@ -160,7 +160,7 @@ export default function PersonalNotes({ accountId, canConvert, onConvert }: Prop
                       className="w-full flex-1 resize-y rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100" />
                     <div className="mt-3 flex justify-end gap-2">
                       <button type="button" onClick={() => setEditingId(null)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-slate-600 dark:text-slate-300"><X size={14} /> Cancel</button>
-                      <button type="button" disabled={!editBody.trim() || busy} onClick={() => updateNote(note.id)} className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white disabled:opacity-50"><Check size={14} /> Save</button>
+                      <button type="button" disabled={!editBody.trim() || busy} onClick={() => updateNote(note.id)} className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-[#D62828] to-[#F77F00] px-2.5 py-1.5 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50"><Check size={14} /> Save</button>
                     </div>
                   </>
                 ) : (
@@ -172,7 +172,7 @@ export default function PersonalNotes({ accountId, canConvert, onConvert }: Prop
                         <button type="button" title="Edit note" aria-label="Edit note" disabled={busy} onClick={() => { setEditingId(note.id); setEditBody(note.body); }} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700"><Pencil size={15} /></button>
                         <button type="button" title="Delete note" aria-label="Delete note" disabled={busy} onClick={() => deleteNote(note.id)} className="rounded-lg p-2 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"><Trash2 size={15} /></button>
                         <button type="button" disabled={!canConvert} title={canConvert ? 'Create a task from this note' : 'Viewer accounts cannot create shared tasks'}
-                          onClick={() => onConvert(note)} className="inline-flex items-center gap-1 rounded-lg bg-cyan-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-50">
+                          onClick={() => onConvert(note)} className="inline-flex items-center gap-1 rounded-lg bg-[#D62828] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#b51f1f] disabled:cursor-not-allowed disabled:opacity-50">
                           Convert to Task <ArrowRight size={14} />
                         </button>
                       </div>

@@ -1695,7 +1695,7 @@ export default function ScientificCalculator() {
               onClick={() => setCalculatorModel(model.id)}
               aria-pressed={calculatorModel === model.id}
               title={model.caption}
-              className={`rounded-lg px-2 py-2 text-center transition-colors ${calculatorModel === model.id ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}
+              className={`rounded-lg px-2 py-2 text-center transition-colors ${calculatorModel === model.id ? 'bg-gradient-to-r from-[#D62828] to-[#F77F00] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}
             >
               <span className="block text-xs font-bold">{model.name}</span>
               <span className="block text-[10px] opacity-80">{model.caption}</span>
@@ -1991,7 +1991,7 @@ export default function ScientificCalculator() {
                   key={u}
                   type="button"
                   onClick={() => setAngleUnit(u)}
-                  className={`flex-1 py-1 rounded font-bold ${angleUnit === u ? 'bg-indigo-600 text-white' : 'bg-[#383b42]'}`}
+                  className={`flex-1 py-1 rounded font-bold ${angleUnit === u ? 'bg-[#D62828] text-white' : 'bg-[#383b42]'}`}
                 >
                   {u}
                 </button>
