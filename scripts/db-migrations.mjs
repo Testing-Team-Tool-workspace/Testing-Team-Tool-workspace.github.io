@@ -3,7 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const projectRef = 'xqhxjolkaqqxqblqvrwg';
+const projectRef = process.env.SUPABASE_PROJECT_REF?.trim();
+if (!projectRef) {
+  console.error('FAIL: Set SUPABASE_PROJECT_REF to your Supabase project reference.');
+  process.exit(2);
+}
 const mode = process.argv[2];
 if (!['status', 'plan', 'deploy'].includes(mode) || process.argv.length !== 3) {
   console.error('Usage: npm run db:status | db:plan | db:deploy');

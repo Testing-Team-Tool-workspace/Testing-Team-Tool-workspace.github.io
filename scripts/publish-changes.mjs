@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const expectedOrigin = 'https://github.com/hardware-workspace/hardware-workspace.github.io.git';
+const forbiddenOrigin = 'https://github.com/hardware-workspace/hardware-workspace.github.io.git';
 const args = process.argv.slice(2);
 const checkOnly = args.length === 1 && args[0] === '--check';
 if (args.some((arg) => arg.startsWith('--')) && !checkOnly) {
@@ -45,9 +45,9 @@ function verifyTarget() {
     throw new Error('Publishing requires the main branch. Switch branches yourself before retrying.');
   }
   for (const direction of [[], ['--push']]) {
-    const urls = git(['remote', 'get-url', ...direction, '--all', 'origin']).output.split(/\r?\n/);
-    if (urls.length !== 1 || urls[0] !== expectedOrigin) {
-      throw new Error('The origin fetch/push URL must point only to hardware-workspace/hardware-workspace.github.io.');
+    const urls = git(['remote', 'get-url', ...direction, '--all', 'origin']).output.split(/\r?\n/).filter(Boolean);
+    if (urls.length !== 1 || urls[0] === forbiddenOrigin) {
+      throw new Error('Configure origin to your Testing Team GitHub repository (not hardware-workspace/hardware-workspace.github.io).');
     }
   }
 }

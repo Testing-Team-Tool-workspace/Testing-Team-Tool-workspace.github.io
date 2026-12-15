@@ -42,7 +42,11 @@ jobs:
             echo "Configure the Supabase URL and publishable key in repository Actions variables before deploying."
             exit 1
           fi
-          npm run build -- --base=/
+          BASE_PATH="/${{ github.event.repository.name }}/"
+          case "${{ github.event.repository.name }}" in
+            *.github.io) BASE_PATH="/" ;;
+          esac
+          npm run build -- --base="$BASE_PATH"
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload site
@@ -56,6 +60,8 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -75,4 +81,4 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Verify live build
-        run: node scripts/verify-deployment.mjs "${{ github.sha }}"
+        run: node scripts/verify-deployment.mjs "${{ github.sha }}" "${{ needs.deploy.outputs.page_url }}"

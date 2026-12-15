@@ -14,7 +14,7 @@ on:
         default: plan
         required: true
       project_ref:
-        description: 'Type xqhxjolkaqqxqblqvrwg to target production'
+        description: 'Type your Supabase project ref (must match vars.SUPABASE_PROJECT_REF)'
         required: true
 
 permissions:
@@ -31,13 +31,15 @@ jobs:
     environment: production-database
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      HARDWARE_DB_DEPLOY: xqhxjolkaqqxqblqvrwg
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      HARDWARE_DB_DEPLOY: ${{ vars.SUPABASE_PROJECT_REF }}
       HARDWARE_DB_BASELINE_VERIFIED: ${{ vars.HARDWARE_DB_BASELINE_VERIFIED }}
     steps:
       - name: Check target and token
         run: |
+          test -n "$SUPABASE_PROJECT_REF" || { echo 'Missing SUPABASE_PROJECT_REF Actions variable'; exit 1; }
           if [ "${{ github.event_name }}" = 'workflow_dispatch' ]; then
-            test "${{ inputs.project_ref }}" = "$HARDWARE_DB_DEPLOY" || { echo 'Wrong project reference'; exit 1; }
+            test "${{ inputs.project_ref }}" = "$SUPABASE_PROJECT_REF" || { echo 'Wrong project reference'; exit 1; }
           fi
           test -n "$SUPABASE_ACCESS_TOKEN" || { echo 'Missing SUPABASE_ACCESS_TOKEN secret'; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

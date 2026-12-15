@@ -1,7 +1,7 @@
 const expected = process.argv[2];
-const url = 'https://hardware-workspace.github.io/';
-if (!expected || !/^[a-f0-9]{40}$/i.test(expected)) {
-  console.error('Usage: node scripts/verify-deployment.mjs <40-character commit SHA>');
+const url = (process.argv[3] || process.env.DEPLOY_URL || '').trim();
+if (!expected || !/^[a-f0-9]{40}$/i.test(expected) || !url) {
+  console.error('Usage: node scripts/verify-deployment.mjs <40-character commit SHA> <deployed-url>');
   process.exit(2);
 }
 
