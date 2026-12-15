@@ -6,7 +6,7 @@
 .workspace-shell { height: 100dvh; }
 .mobile-bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .workspace-main, .dashboard-view { overscroll-behavior-y: contain; }
-button:focus-visible, a:focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 2px solid #3b82f6; outline-offset: 3px; }
 /* A fieldset's browser default minimum width can push the dependency form outside the task drawer. */
 .task-detail-sheet details,
 .task-detail-sheet details fieldset,
@@ -155,27 +155,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid #6366f1; outline-offs
 body:has(.group-drag-floating-card) { cursor: grabbing !important; }
 body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
 
-/* ── Circuit-Trace Hardware Theme & Fading Gradient Accents ── */
+/* ── Testing & QA Verification Theme & Fading Gradient Accents ── */
 :root {
-  --circuit-img: url('./assets/header-circuit.jpg');
+  --circuit-img: url('./assets/testing-banner-bg.jpg');
 }
 
-/* Base workspace shell ambient circuit glow & corner watermarks */
+/* Base workspace shell ambient blue/sky glow & corner watermarks */
 .workspace-shell {
   position: relative;
   background-image:
-    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(6, 182, 212, 0.10), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(99, 102, 241, 0.10), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(20, 184, 166, 0.07), transparent 65%);
+    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(59, 130, 246, 0.11), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(37, 99, 235, 0.10), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(56, 189, 248, 0.08), transparent 65%);
 }
 .dark .workspace-shell {
   background-image:
-    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(6, 182, 212, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(99, 102, 241, 0.16), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(14, 165, 233, 0.10), transparent 65%);
+    radial-gradient(ellipse 65% 50% at 0% 0%, rgba(59, 130, 246, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 50% 100%, rgba(96, 165, 250, 0.12), transparent 65%);
 }
 
-/* Ambient bottom-right & bottom-left circuit trace watermarks behind main content */
+/* Ambient bottom-right & bottom-left testing matrix watermarks behind main content */
 .workspace-main {
   position: relative;
   z-index: 1;
@@ -195,7 +195,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   bottom: 0;
   width: min(640px, 78vw);
   height: min(260px, 38vh);
-  opacity: 0.16;
+  opacity: 0.18;
   transform: scale(-1, -1);
   -webkit-mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.55) 42%, transparent 82%);
   mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.55) 42%, transparent 82%);
@@ -205,15 +205,15 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   bottom: 0;
   width: min(520px, 65vw);
   height: min(210px, 32vh);
-  opacity: 0.12;
+  opacity: 0.14;
   transform: scaleY(-1);
   -webkit-mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.45) 38%, transparent 80%);
   mask-image: radial-gradient(ellipse 95% 95% at 0% 0%, #000 0%, rgba(0,0,0,0.45) 38%, transparent 80%);
 }
-.dark .workspace-main::before { opacity: 0.28; }
-.dark .workspace-main::after  { opacity: 0.22; }
+.dark .workspace-main::before { opacity: 0.30; }
+.dark .workspace-main::after  { opacity: 0.24; }
 
-/* Reusable circuit-trace surface utilities */
+/* Reusable testing-theme surface utilities */
 .circuit-banner:not(.sticky):not(.fixed):not(.absolute),
 .circuit-card:not(.sticky):not(.fixed):not(.absolute),
 .circuit-strip:not(.sticky):not(.fixed):not(.absolute),
@@ -229,12 +229,12 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   overflow: hidden;
 }
 
-/* Hero / page banner: prominent circuit traces anchored top-left fading right */
+/* Hero / page banner: testing verification grid anchored top-left fading right */
 .circuit-banner {
-  background: linear-gradient(110deg, #020617 0%, #0f172a 55%, #1e1b4b 100%);
+  background: linear-gradient(110deg, #020617 0%, #0f172a 55%, #1e3a8a 100%);
   color: #f8fafc;
-  border: 1px solid rgba(34, 211, 238, 0.28) !important;
-  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.45), 0 0 20px rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.30) !important;
+  box-shadow: 0 10px 30px -10px rgba(2, 6, 23, 0.45), 0 0 22px rgba(59, 130, 246, 0.14);
 }
 .circuit-banner::before {
   content: '';
@@ -243,11 +243,11 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   width: min(620px, 85%);
   pointer-events: none;
   background-image:
-    linear-gradient(90deg, rgba(2, 6, 23, 0.42) 0%, rgba(15, 23, 42, 0.25) 50%, rgba(15, 23, 42, 0.05) 100%),
+    linear-gradient(90deg, rgba(2, 6, 23, 0.36) 0%, rgba(15, 23, 42, 0.20) 50%, rgba(15, 23, 42, 0.04) 100%),
     var(--circuit-img);
   background-size: cover;
   background-position: left center;
-  opacity: 0.85;
+  opacity: 0.9;
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, rgba(0,0,0,0.45) 68%, transparent 100%);
   mask-image: linear-gradient(to right, #000 0%, #000 35%, rgba(0,0,0,0.45) 68%, transparent 100%);
 }
@@ -261,7 +261,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-size: cover;
   background-position: right center;
   transform: scaleX(-1);
-  opacity: 0.28;
+  opacity: 0.32;
   -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 90%);
   mask-image: linear-gradient(to right, #000 0%, transparent 90%);
 }
@@ -270,18 +270,18 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   z-index: 1;
 }
 
-/* Card / panel accent: subtle circuit traces in corner fading smoothly into card body */
+/* Card / panel accent: subtle testing matrix in corner fading smoothly into card body */
 .circuit-card {
-  border-color: rgba(6, 182, 212, 0.22) !important;
-  box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(6, 182, 212, 0.06);
+  border-color: rgba(59, 130, 246, 0.22) !important;
+  box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(59, 130, 246, 0.06);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .dark .circuit-card {
-  border-color: rgba(34, 211, 238, 0.22) !important;
-  box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.55), 0 0 14px rgba(6, 182, 212, 0.08);
+  border-color: rgba(96, 165, 250, 0.22) !important;
+  box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.55), 0 0 14px rgba(59, 130, 246, 0.10);
 }
 .circuit-card:hover {
-  border-color: rgba(6, 182, 212, 0.45) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
 }
 .circuit-card::before {
   content: '';
@@ -294,12 +294,12 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image: var(--circuit-img);
   background-size: cover;
   background-position: left center;
-  opacity: 0.13;
+  opacity: 0.15;
   -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0% 0%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 85%);
   mask-image: radial-gradient(ellipse 100% 100% at 0% 0%, #000 0%, rgba(0,0,0,0.5) 45%, transparent 85%);
 }
 .dark .circuit-card::before {
-  opacity: 0.26;
+  opacity: 0.28;
 }
 .circuit-card-right::before {
   left: auto;
@@ -311,14 +311,14 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   z-index: 1;
 }
 
-/* Horizontal toolbar / filter strip with left-to-right circuit fade and right-to-left dark blue gradient */
+/* Horizontal toolbar / filter strip with left-to-right grid fade and right-to-left royal navy gradient */
 .circuit-strip {
-  border-color: rgba(6, 182, 212, 0.24) !important;
-  box-shadow: 0 2px 12px -2px rgba(6, 182, 212, 0.08);
+  border-color: rgba(59, 130, 246, 0.24) !important;
+  box-shadow: 0 2px 12px -2px rgba(59, 130, 246, 0.08);
 }
 .dark .circuit-strip {
-  border-color: rgba(34, 211, 238, 0.24) !important;
-  box-shadow: 0 2px 14px -2px rgba(6, 182, 212, 0.14);
+  border-color: rgba(96, 165, 250, 0.24) !important;
+  box-shadow: 0 2px 14px -2px rgba(59, 130, 246, 0.14);
 }
 .circuit-strip::before {
   content: '';
@@ -329,12 +329,12 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image: var(--circuit-img);
   background-size: cover;
   background-position: left center;
-  opacity: 0.12;
+  opacity: 0.14;
   -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,0.5) 35%, transparent 100%);
   mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,0.5) 35%, transparent 100%);
 }
 .dark .circuit-strip::before {
-  opacity: 0.24;
+  opacity: 0.26;
 }
 .circuit-strip::after {
   content: '';
@@ -345,9 +345,9 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image:
     linear-gradient(
       to left,
-      rgba(8, 20, 52, 0.92) 0%,
-      rgba(15, 35, 82, 0.80) 38%,
-      rgba(30, 58, 138, 0.42) 70%,
+      rgba(15, 23, 42, 0.92) 0%,
+      rgba(30, 58, 138, 0.80) 38%,
+      rgba(37, 99, 235, 0.42) 70%,
       transparent 100%
     ),
     var(--circuit-img);
@@ -379,7 +379,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   z-index: 1;
 }
 
-/* Gantt project & product group rows with subtle fading circuit traces */
+/* Gantt project & product group rows with subtle fading testing matrix */
 .gantt-main-scroll .circuit-strip,
 .gantt-group-label,
 .gantt-task-label {
@@ -399,22 +399,22 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image: var(--circuit-img);
   background-size: cover;
   background-position: left center;
-  opacity: 0.11;
+  opacity: 0.13;
   -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,0.45) 40%, transparent 100%);
   mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,0.45) 40%, transparent 100%);
 }
 .dark .gantt-group-label::before {
-  opacity: 0.22;
+  opacity: 0.24;
 }
 .gantt-group-label > *:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;
   z-index: 1;
 }
 
-/* Task detail drawer & modal circuit banner headers */
+/* Task detail drawer & modal header accents */
 .circuit-drawer-header,
 .circuit-modal-header {
-  border-color: rgba(6, 182, 212, 0.25) !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
 }
 .circuit-drawer-header::before,
 .circuit-modal-header::before {
@@ -428,7 +428,7 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image: var(--circuit-img);
   background-size: cover;
   background-position: left center;
-  opacity: 0.14;
+  opacity: 0.15;
   -webkit-mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,0.5) 40%, transparent 85%);
   mask-image: linear-gradient(135deg, #000 0%, rgba(0,0,0,0.5) 40%, transparent 85%);
 }
@@ -442,60 +442,58 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   z-index: 1;
 }
 
-/* ── Animated logic-analyzer signal (replaces the static cyan dot) ── */
-.signal-pulse {
+/* ── Animated QA verification shield badge (replaces oscilloscope wave) ── */
+.test-pulse {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  width: 26px;
-  height: 14px;
+  width: 22px;
+  height: 20px;
 }
-.signal-pulse-svg {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 78%, transparent 100%);
+.test-pulse-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
 }
-.signal-pulse-grid {
-  stroke: rgba(103, 232, 249, 0.18);
-  stroke-width: 0.6;
-  stroke-dasharray: 1.5 1.5;
-}
-.signal-pulse-wave {
-  animation: signal-pulse-scroll 1.6s linear infinite;
-}
-.signal-pulse-wave path {
-  fill: none;
-  stroke: #67e8f9;
-  stroke-width: 1.6;
+.test-pulse-shield {
+  fill: rgba(37, 99, 235, 0.24);
+  stroke: #60a5fa;
+  stroke-width: 1.5;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.7));
+}
+.test-pulse-check {
+  fill: none;
+  stroke: #dbeafe;
+  stroke-width: 1.9;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 2px rgba(103, 232, 249, 0.9));
+  stroke-linejoin: round;
+  stroke-dasharray: 12;
+  stroke-dashoffset: 0;
+  animation: test-check-pulse 2.4s ease-in-out infinite;
 }
-.signal-pulse-probe {
+.test-pulse-ring {
   position: absolute;
-  left: 50%;
-  top: 1px;
-  bottom: 1px;
-  width: 1px;
-  margin-left: -0.5px;
-  background: linear-gradient(to bottom, transparent, rgba(240, 253, 255, 0.95), transparent);
-  box-shadow: 0 0 4px rgba(103, 232, 249, 0.9);
-  animation: signal-pulse-blink 1.6s ease-in-out infinite;
+  inset: 1px;
+  border-radius: 9999px;
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  animation: test-ring-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
-@keyframes signal-pulse-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-26px); }
+@keyframes test-check-pulse {
+  0%, 100% { stroke: #dbeafe; opacity: 0.85; }
+  50%      { stroke: #93c5fd; opacity: 1; }
 }
-@keyframes signal-pulse-blink {
-  0%, 100% { opacity: 0.35; }
-  50%      { opacity: 1; }
+@keyframes test-ring-ping {
+  0%   { transform: scale(0.82); opacity: 0.75; }
+  75%, 100% { transform: scale(1.32); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .signal-pulse-wave, .signal-pulse-probe { animation: none; }
+  .test-pulse-check, .test-pulse-ring { animation: none; }
 }
 
-/* Mobile bottom nav subtle circuit trace strip */
+/* Mobile bottom nav subtle testing matrix strip */
 .mobile-bottom-nav {
   position: relative;
   overflow: hidden;
@@ -508,12 +506,12 @@ body:has(.group-drag-floating-card) * { cursor: grabbing !important; }
   background-image: var(--circuit-img);
   background-size: cover;
   background-position: center;
-  opacity: 0.10;
+  opacity: 0.12;
   -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 50%, #000 100%);
   mask-image: linear-gradient(to right, #000 0%, transparent 50%, #000 100%);
 }
 .dark .mobile-bottom-nav::before {
-  opacity: 0.22;
+  opacity: 0.24;
 }
 .mobile-bottom-nav > *:not(.absolute):not(.fixed):not(.sticky) {
   position: relative;

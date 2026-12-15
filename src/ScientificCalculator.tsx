@@ -1706,7 +1706,7 @@ export default function ScientificCalculator() {
       <div className={`calculator-shell calculator-${calculatorModel} w-full max-w-[500px] rounded-2xl border-2 shadow-[0_18px_45px_rgba(2,6,23,0.25)] p-3.5 text-white select-none ${calculatorModel === 'classic' ? 'border-[#121316] bg-[#222326]' : calculatorModel === 'explorer' ? 'border-[#152744] bg-[#1d3455]' : 'border-[#364656] bg-[#41546a]'}`}>
         <div className="mb-2.5 flex items-center justify-between px-1">
           <div>
-            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-cyan-200">Hardware Workspace</div>
+            <div className="text-[10px] font-black uppercase tracking-[0.2em] text-sky-200">Testing Workspace</div>
             <div className="text-xs font-semibold text-slate-100">Scientific Calculator · {CALCULATOR_MODELS.find((model) => model.id === calculatorModel)?.name}</div>
           </div>
           <div className="rounded-md border border-white/20 px-2 py-1 text-[10px] font-bold tracking-wide text-slate-100">{modeDrawer === 'COMP' ? 'CALCULATE' : modeDrawer}</div>

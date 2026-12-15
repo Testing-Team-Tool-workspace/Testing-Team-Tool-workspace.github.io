@@ -1,5 +1,13 @@
 # Latest handoff
 
+## 15 December 2026 — Testing Team Royal Blue & Sky theme (local, unpushed)
+
+Re-themed the Testing Team workspace (`d:\_Projects\testing-team-tool`) away from hardware/PCB imagery to a Testing & QA verification theme using Royal Blue & Sky (`#3b82f6` / `#60a5fa`) accents on deep slate:
+- **Backgrounds & Auth screen**: Replaced `src/assets/header-circuit.jpg`, `src/assets/vid.mp4`, and `src/CircuitElectricityOverlay.tsx` with `src/assets/testing-banner-bg.jpg`, `src/assets/testing-auth-hero.jpg`, and `src/TestMatrixOverlay.tsx` (`src/AuthGate.tsx`, `src/auth.css`, `src/index.css`). Updated auth copy to `Testing Workspace` / `TESTING TEAM`.
+- **Splash screen**: Replaced `src/PcbSplashLoader.tsx` with `src/TestingSplashLoader.tsx` (orthogonal QA test-pipeline lanes and verification check-nodes).
+- **Top-left icon, favicon & title**: Replaced `src/SignalPulse.tsx` (oscilloscope wave) with `src/TestPulse.tsx` (animated QA verification shield & checkmark badge), updated `public/favicon.svg` and `index.html` (`Testing Team Task Manager`), and updated `src/App.tsx`, `src/Dashboard.tsx`, `src/AccountSettings.tsx`, `src/AdminPage.tsx`, `src/HardwareToolsView.tsx`, and `src/ScientificCalculator.tsx` to Testing Team branding/accents while keeping the 4 existing Tools intact for now.
+- **Verification**: `npm.cmd run check:focused` and `npm.cmd run build` passed locally. Not committed, pushed, or deployed yet (per `AGENTS.md`). Next step: review locally (or commit/push and dispatch `.github/workflows/deploy-pages.yml` if the user requests deployment to Testing Team).
+
 ## 6 December 2026 — Keep Gantt Today indicator synced with Cairo date
 
 Replaced the static module-level `TODAY_CAIRO` constant in `src/App.tsx` with `getTodayCairo()` and a `useTodayCairo()` hook that refreshes on a 30-second interval, window `focus`, and `visibilitychange` (updating React state only when the `Africa/Cairo` `YYYY-MM-DD` date changes). Updated `GanttView` (Today line/badge, day header highlight, `Jump to Today`, and period window calculation), `TeamWorkloadView`, `isTaskOverdue`, and task date initializers/exports so long-lived open tabs stay aligned with `GanttClock`. `npm run check:focused` and `npm run build` passed. (Note: `src/App.tsx` also contained pre-existing uncommitted `ganttGroupBy` / `renderTaskRow` changes from the working tree.)
