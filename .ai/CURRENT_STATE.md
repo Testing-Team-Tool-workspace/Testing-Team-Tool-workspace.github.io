@@ -1,8 +1,8 @@
 # Current verified state
 
-- Repository: `https://github.com/hardware-workspace/hardware-workspace.github.io`; production frontend: `https://hardware-workspace.github.io/`.
-- Working branch: `main`. Check `git log -1` for the latest published commit.
-- Frontend: React/Vite; GitHub Pages builds on non-Markdown pushes to `main`. Backend: existing Supabase project `xqhxjolkaqqxqblqvrwg`; shared workspace uses authenticated RPCs. No backend configuration or production data was changed by the AI portability setup.
+- Repository: `https://github.com/mohamadhesham001-prog/testing-team`; GitHub Pages URL: `https://mohamadhesham001-prog.github.io/testing-team/` (manual `workflow_dispatch` deploy only; pushes to `main` do not auto-deploy).
+- Working branch: `main`. Check `git log -1` for the latest commit.
+- Frontend: React/Vite; GitHub Pages deploys only when `.github/workflows/deploy-pages.yml` is manually dispatched. Backend: Supabase project `fmwmpbgbmjwlphytfsxd` (org `pjeeqnesytpwwidfwneb`, `eu-central-1`); all 8 migrations applied and `admin-users` Edge Function deployed. Completely isolated from the Hardware production tool (`hardware-workspace` / `xqhxjolkaqqxqblqvrwg`).
 - The detailed handoff guide predates recent Gantt releases; use current code and Git history for those features. Existing release and migration guards remain in place.
 - Known deployment constraint: earlier SQL Editor changes may not appear in Supabase migration history. Reconcile before any database workflow deployment.
 - Gantt project and product rows support manager drag ordering; task rows can be sorted locally by date, status, or name. The eligible assignee directory refreshes while the app is open.

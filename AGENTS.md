@@ -1,6 +1,6 @@
-# Hardware Workspace: shared agent instructions
+# Testing Team Workspace: shared agent instructions
 
-This file is the common protocol for every coding agent. GitHub `main` is the source of truth. Work in the same repository, one agent at a time; do not create an agent-specific project, database, or memory copy. No AI provider API key is needed to develop or deploy this application.
+This file is the common protocol for every coding agent working in the **Testing Team** clone (`d:\_Projects\testing-team-tool`, repo `mohamadhesham001-prog/testing-team`, Supabase `fmwmpbgbmjwlphytfsxd`). It is completely separate from the Hardware production tool (`d:\_Projects\hardware tool`) — never modify or deploy the Hardware tool from this workspace unless explicitly asked. GitHub `main` is the source of truth. Work in the same repository, one agent at a time; do not create an agent-specific project, database, or memory copy. No AI provider API key is needed to develop or deploy this application.
 
 ## Start a session
 
@@ -13,14 +13,15 @@ This file is the common protocol for every coding agent. GitHub `main` is the so
 
 - React 18, Vite 6, TypeScript/JavaScript, Tailwind; `src/` contains the app, authentication, dashboard, scheduling, and Supabase client.
 - `supabase/migrations/` contains versioned schema changes; `supabase/functions/` contains Edge Functions; `scripts/` contains release and database guards.
-- `.github/workflows/deploy-pages.yml` deploys `main` to GitHub Pages. `.github/workflows/deploy-database.yml` guards schema deployment. `web/technical_architecture_ai_handoff_guide.md` is the detailed architecture reference.
+- `.github/workflows/deploy-pages.yml` deploys GitHub Pages **only on manual `workflow_dispatch`** (pushes to `main` do not auto-deploy). `.github/workflows/deploy-database.yml` guards schema deployment (`workflow_dispatch` only). `web/technical_architecture_ai_handoff_guide.md` is the detailed architecture reference.
 - Windows PowerShell: `npm ci`; `Copy-Item .env.example .env.local`; set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env.local`; `npm run dev`. Node version is in `.nvmrc`. Keep `.env.local` out of Git.
 
 ## Make a change
 
 - Keep edits scoped; preserve existing behavior and the UI project/product to database mapping explained in the handoff guide.
 - Run `npm run check:focused` for logic changes and `npm run build` for frontend changes. Do not rerun broad checks without a concrete risk.
-- Production is the default for requested edits unless the user says “do it locally.” Push frontend changes to `main`, wait for Pages, and verify the live commit. The Pages workflow ignores Markdown-only pushes; do not claim those alter the live app. Existing user authorization for routine publishing persists. Never force-push, rewrite history, or discard uncommitted work.
+- **Never auto-push or auto-deploy** after code changes, and **never deploy to both tools** (`Hardware` and `Testing Team`). Pushes to `main` do not trigger GitHub Pages or database deployment automatically.
+- When the user explicitly asks to deploy, **always let the user choose what to deploy** (`Frontend / GitHub Pages`, `Database migrations`, `Edge Functions`) **and where to deploy** (`Testing Team` vs `Hardware`). Only trigger `.github/workflows/deploy-pages.yml` (`workflow_dispatch`) when Frontend deployment to Testing Team is explicitly requested, then verify the live commit. Never force-push, rewrite history, or discard uncommitted work.
 - Stage intended new files by exact path. `npm run publish:changes -- "Message"` stages tracked changes only and performs guarded checks, commit, and push. Check `git diff --cached --name-only` first. Never stage `hardware-tool-projects.json`, `production-clear-proof.png`, local `.env` files, secrets, or exports.
 - Database changes require a numbered migration, `npm run db:status` and `npm run db:plan`, and the guarded database workflow. Earlier SQL Editor changes may be absent from migration history: reconcile the baseline before deployment. Back up affected records before destructive production data work. Do not reload a browser tab with potentially unsaved edits.
 - Keep Supabase access tokens and database credentials in protected local settings or GitHub Actions secrets. The frontend publishable key is not a service credential. Never put service-role keys or provider API keys in frontend code or committed files.
