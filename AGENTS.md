@@ -1,6 +1,6 @@
 # Testing Team Workspace: shared agent instructions
 
-This file is the common protocol for every coding agent working in the **Testing Team** clone (`d:\_Projects\testing-team-tool`, repo `mohamadhesham001-prog/testing-team`, Supabase `fmwmpbgbmjwlphytfsxd`). It is completely separate from the Hardware production tool (`d:\_Projects\hardware tool`) — never modify or deploy the Hardware tool from this workspace unless explicitly asked. GitHub `main` is the source of truth. Work in the same repository, one agent at a time; do not create an agent-specific project, database, or memory copy. No AI provider API key is needed to develop or deploy this application.
+This file is the common protocol for every coding agent working in the **Testing Team** clone (`d:\_Projects\testing-team-tool`, repo `Testing-Team-Tool-workspace/Testing-Team-Tool-workspace.github.io`, Supabase `fmwmpbgbmjwlphytfsxd`). It is completely separate from the Hardware production tool (`d:\_Projects\hardware tool`) — never modify or deploy the Hardware tool from this workspace unless explicitly asked. GitHub `main` is the source of truth. Work in the same repository, one agent at a time; do not create an agent-specific project, database, or memory copy. No AI provider API key is needed to develop or deploy this application.
 
 ## Start a session
 

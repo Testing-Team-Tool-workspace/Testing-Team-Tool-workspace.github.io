@@ -1,6 +1,6 @@
 # Current verified state
 
-- Repository: `https://github.com/mohamadhesham001-prog/testing-team`; GitHub Pages URL: `https://mohamadhesham001-prog.github.io/testing-team/` (manual `workflow_dispatch` deploy only; pushes to `main` do not auto-deploy).
+- Repository: `https://github.com/Testing-Team-Tool-workspace/Testing-Team-Tool-workspace.github.io`; GitHub Pages URL: `https://testing-team-tool-workspace.github.io/` (manual `workflow_dispatch` deploy only; pushes to `main` do not auto-deploy).
 - Working branch: `main`. Check `git log -1` for the latest commit.
 - Frontend: React/Vite; GitHub Pages deploys only when `.github/workflows/deploy-pages.yml` is manually dispatched. Backend: Supabase project `fmwmpbgbmjwlphytfsxd` (org `pjeeqnesytpwwidfwneb`, `eu-central-1`); all 8 migrations applied and `admin-users` Edge Function deployed. Completely isolated from the Hardware production tool (`hardware-workspace` / `xqhxjolkaqqxqblqvrwg`).
 - The detailed handoff guide predates recent Gantt releases; use current code and Git history for those features. Existing release and migration guards remain in place.
